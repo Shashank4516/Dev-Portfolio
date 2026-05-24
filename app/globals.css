@@ -25,6 +25,15 @@
   --frame: #0a0a0a;
 }
 
+/* Matches summary card: bg-foreground/1.5 dark:bg-foreground/3 */
+.tech-loop-panel {
+  --tech-loop-fade: color-mix(in srgb, var(--foreground) 1.5%, var(--background));
+}
+
+.dark .tech-loop-panel {
+  --tech-loop-fade: color-mix(in srgb, var(--foreground) 3%, var(--background));
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -216,4 +225,96 @@ html[data-theme-anim="1"]::view-transition-new(root) {
 
 .project-card:hover .project-card__image-inner {
   transform: scale(1.06);
+}
+
+.project-card__image.cursor-grabbing .project-card__image-inner {
+  transform: scale(1);
+}
+
+.project-card-gallery__track {
+  will-change: transform;
+}
+
+.component-card__preview {
+  isolation: isolate;
+}
+
+.text-invert-scroll {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.text-invert-scroll--hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.text-invert-scroll--hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.text-invert-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.text-invert-scroll-intro-arrow {
+  animation: text-invert-scroll-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes text-invert-scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-invert-scroll-intro-arrow {
+    animation: none;
+  }
+}
+
+/* Scroll text invert */
+.tp_text_invert > div {
+  display: block;
+  background-size: 200% 100%;
+  background-position-x: 100%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(
+    to right,
+    rgb(0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.5) 50%
+  );
+}
+
+.dark .tp_text_invert > div {
+  background-image: linear-gradient(
+    to right,
+    rgb(255, 255, 255) 50%,
+    rgba(255, 255, 255, 0.5) 50%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp_text_invert > div {
+    background-position-x: 0;
+    color: inherit;
+    background-image: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+}
+
+.component-card__preview > * {
+  display: block;
+  width: 100%;
 }

@@ -5,6 +5,7 @@ export const siteConfig = {
   description:
     "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
   url: "https://example.com",
+  email: "shashankmalik23156@gmail.com",
   ogImage: "/og-image.png",
   creator: "@yourhandle",
   authors: [
@@ -70,11 +71,6 @@ export const baseMetadata: Metadata = {
     description: siteConfig.description,
     images: [siteConfig.ogImage],
     creator: siteConfig.creator,
-  },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-icon.png",
   },
   manifest: "/site.webmanifest",
 };

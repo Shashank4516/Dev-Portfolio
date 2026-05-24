@@ -2,7 +2,11 @@
 
 import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { features } from "@/lib/config";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const LENIS_OPTIONS = {
   duration: 1.6,
@@ -12,6 +16,7 @@ const LENIS_OPTIONS = {
   smoothWheel: true,
   wheelMultiplier: 1,
   touchMultiplier: 2,
+  allowNestedScroll: true,
 };
 
 export function SmoothScroll({
@@ -29,6 +34,36 @@ export function SmoothScroll({
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis(LENIS_OPTIONS);
+    const root = document.documentElement;
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    ScrollTrigger.scrollerProxy(root, {
+      scrollTop(value) {
+        if (arguments.length && value !== undefined) {
+          lenis.scrollTo(value, { immediate: true });
+        }
+        return lenis.scroll;
+      },
+      getBoundingClientRect() {
+        return {
+          top: 0,
+          left: 0,
+          width: window.innerWidth,
+          height: window.innerHeight,
+        };
+      },
+    });
+
+    ScrollTrigger.defaults({ scroller: root });
+
+    function onRefresh(): void {
+      lenis.resize();
+    }
+
+    ScrollTrigger.addEventListener("refresh", onRefresh);
+
+    ScrollTrigger.refresh();
 
     function raf(time: number): void {
       lenis.raf(time);
@@ -57,7 +92,10 @@ export function SmoothScroll({
     return () => {
       document.removeEventListener("click", handleAnchorClick);
       cancelAnimationFrame(rafId);
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
       lenis.destroy();
+      ScrollTrigger.scrollerProxy(root, {});
+      ScrollTrigger.clearScrollMemory();
     };
   }, []);
 

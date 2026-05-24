@@ -1,0 +1,664 @@
+"use client";
+
+import { Loader2, Plus, Trash2, Upload } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useCallback, useState, type ReactNode } from "react";
+
+import { AdminCard } from "@/components/admin/admin-card";
+import { AdminField, adminInputClassName } from "@/components/admin/admin-field";
+import { ProjectTechLoop } from "@/components/projects/project-tech-loop";
+import type { ProjectPayload } from "@/lib/validations/project";
+import {
+  PROJECT_CARD_ASPECT_RATIO,
+  PROJECT_ICON_KEYS,
+  slugifyTitle,
+  type CaseStudy,
+  type ProjectIconKey,
+  type ProjectImage,
+  type ProjectRecord,
+  type TechItem,
+} from "@/lib/projects-types";
+
+type ProjectFormProps = {
+  projectId?: string;
+  initial?: ProjectRecord;
+};
+
+function emptyCaseStudy(): CaseStudy {
+  return {
+    id: crypto.randomUUID(),
+    title: "",
+    summary: "",
+    challenge: "",
+    approach: "",
+    outcome: "",
+  };
+}
+
+function defaultForm(): ProjectPayload {
+  return {
+    slug: "",
+    icon: "sparkles",
+    iconLabel: "",
+    title: "",
+    tagline: "",
+    description: "",
+    summary: "",
+    meta: "",
+    role: "",
+    year: new Date().getFullYear().toString(),
+    timeline: "",
+    liveUrl: "",
+    imageRatio: PROJECT_CARD_ASPECT_RATIO,
+    images: [{ src: "", alt: "" }],
+    techStack: [{ name: "" }],
+    highlights: [""],
+    caseStudies: [emptyCaseStudy()],
+    published: false,
+    sortOrder: 0,
+  };
+}
+
+function recordToPayload(project: ProjectRecord): ProjectPayload {
+  return {
+    slug: project.slug,
+    icon: project.icon,
+    iconLabel: project.iconLabel,
+    title: project.title,
+    tagline: project.tagline,
+    description: project.description,
+    summary: project.summary,
+    meta: project.meta,
+    role: project.role,
+    year: project.year,
+    timeline: project.timeline,
+    liveUrl: project.liveUrl ?? "",
+    imageRatio: PROJECT_CARD_ASPECT_RATIO,
+    images: project.images.length > 0 ? project.images : [{ src: "", alt: "" }],
+    techStack:
+      project.techStack.length > 0 ? project.techStack : [{ name: "" }],
+    highlights: project.highlights.length > 0 ? project.highlights : [""],
+    caseStudies:
+      project.caseStudies.length > 0
+        ? project.caseStudies
+        : [emptyCaseStudy()],
+    published: project.published ?? false,
+    sortOrder: project.sortOrder ?? 0,
+  };
+}
+
+export function ProjectForm({
+  projectId,
+  initial,
+}: ProjectFormProps): ReactNode {
+  const router = useRouter();
+  const isEdit = Boolean(projectId);
+
+  const [form, setForm] = useState<ProjectPayload>(() =>
+    initial ? recordToPayload(initial) : defaultForm()
+  );
+  const [slugManual, setSlugManual] = useState(Boolean(initial?.slug));
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+
+  const update = useCallback(
+    <K extends keyof ProjectPayload>(key: K, value: ProjectPayload[K]) => {
+      setForm((prev) => ({ ...prev, [key]: value }));
+    },
+    []
+  );
+
+  function onTitleChange(title: string): void {
+    setForm((prev) => {
+      const next = { ...prev, title };
+      if (!slugManual) {
+        next.slug = slugifyTitle(title);
+      }
+      if (!prev.iconLabel && title) {
+        next.iconLabel = title.slice(0, 24);
+      }
+      if (!prev.meta && prev.role && prev.year) {
+        next.meta = `${prev.role}, ${prev.year}`;
+      }
+      return next;
+    });
+  }
+
+  function onRoleYearChange(role: string, year: string): void {
+    setForm((prev) => ({
+      ...prev,
+      role,
+      year,
+      meta: `${role}, ${year}`,
+    }));
+  }
+
+  async function uploadImage(file: File, index: number): Promise<void> {
+    setUploadingIndex(index);
+    const body = new FormData();
+    body.append("file", file);
+    const res = await fetch("/api/admin/upload", { method: "POST", body });
+    setUploadingIndex(null);
+    if (!res.ok) {
+      const data = (await res.json()) as { error?: string };
+      window.alert(data.error ?? "Upload failed");
+      return;
+    }
+    const { url } = (await res.json()) as { url: string };
+    setForm((prev) => {
+      const images = [...prev.images];
+      const current = images[index] ?? { src: "", alt: "" };
+      images[index] = {
+        src: url,
+        alt: current.alt || prev.title || "Project screenshot",
+      };
+      return { ...prev, images };
+    });
+  }
+
+  async function onSubmit(): Promise<void> {
+    setError("");
+    setSaving(true);
+
+    const payload: ProjectPayload = {
+      ...form,
+      imageRatio: PROJECT_CARD_ASPECT_RATIO,
+      highlights: form.highlights.filter((h) => h.trim()),
+      techStack: form.techStack.filter((t) => t.name.trim()),
+      images: form.images.filter((img) => img.src.trim()),
+      caseStudies: form.caseStudies.filter((c) => c.title.trim()),
+    };
+
+    const url = isEdit
+      ? `/api/admin/projects/${projectId}`
+      : "/api/admin/projects";
+    const method = isEdit ? "PATCH" : "POST";
+
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    setSaving(false);
+
+    if (!res.ok) {
+      const data = (await res.json()) as {
+        error?: string;
+        details?: unknown;
+      };
+      setError(data.error ?? "Save failed");
+      return;
+    }
+
+    router.push("/admin");
+    router.refresh();
+  }
+
+  return (
+    <div className="flex flex-col gap-8">
+      <AdminCard title="Basics" description="Title, slug, and listing metadata.">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <AdminField label="Title" className="sm:col-span-2">
+            <input
+              required
+              value={form.title}
+              onChange={(e) => onTitleChange(e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField
+            label="URL slug"
+            hint="Used in /projects/your-slug"
+          >
+            <input
+              required
+              value={form.slug}
+              onChange={(e) => {
+                setSlugManual(true);
+                update("slug", slugifyTitle(e.target.value));
+              }}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Card label">
+            <input
+              required
+              value={form.iconLabel}
+              onChange={(e) => update("iconLabel", e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Icon">
+            <select
+              value={form.icon}
+              onChange={(e) =>
+                update("icon", e.target.value as ProjectIconKey)
+              }
+              className={adminInputClassName}
+            >
+              {PROJECT_ICON_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {key}
+                </option>
+              ))}
+            </select>
+          </AdminField>
+          <AdminField label="Role">
+            <input
+              required
+              value={form.role}
+              onChange={(e) => onRoleYearChange(e.target.value, form.year)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Year">
+            <input
+              required
+              value={form.year}
+              onChange={(e) => onRoleYearChange(form.role, e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Timeline">
+            <input
+              required
+              value={form.timeline}
+              onChange={(e) => update("timeline", e.target.value)}
+              placeholder="12 weeks"
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Meta line" className="sm:col-span-2">
+            <input
+              required
+              value={form.meta}
+              onChange={(e) => update("meta", e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Live project URL" className="sm:col-span-2">
+            <input
+              type="url"
+              value={form.liveUrl}
+              onChange={(e) => update("liveUrl", e.target.value)}
+              placeholder="https://"
+              className={adminInputClassName}
+            />
+          </AdminField>
+        </div>
+      </AdminCard>
+
+      <AdminCard
+        title="Copy"
+        description="Shown on the project card and detail page."
+      >
+        <div className="flex flex-col gap-5">
+          <AdminField label="Tagline (card headline)">
+            <textarea
+              required
+              rows={2}
+              value={form.tagline}
+              onChange={(e) => update("tagline", e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Short description (card)">
+            <textarea
+              required
+              rows={2}
+              value={form.description}
+              onChange={(e) => update("description", e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+          <AdminField label="Summary (detail page)">
+            <textarea
+              required
+              rows={5}
+              value={form.summary}
+              onChange={(e) => update("summary", e.target.value)}
+              className={adminInputClassName}
+            />
+          </AdminField>
+        </div>
+      </AdminCard>
+
+      <AdminCard
+        title="Images"
+        description={`Gallery uses a fixed ${PROJECT_CARD_ASPECT_RATIO === 4 / 3 ? "4:3" : ""} aspect ratio on cards — same size for every project.`}
+      >
+        <ul className="flex flex-col gap-6">
+          {form.images.map((img, index) => (
+            <li
+              key={index}
+              className="rounded-2xl border border-foreground/8 p-4"
+            >
+              <div className="flex flex-col gap-4 lg:flex-row">
+                {img.src ? (
+                  <div
+                    className="relative w-full shrink-0 overflow-hidden rounded-xl bg-foreground/5 lg:w-56"
+                    style={{ aspectRatio: PROJECT_CARD_ASPECT_RATIO }}
+                  >
+                    <Image
+                      src={img.src}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="224px"
+                    />
+                  </div>
+                ) : null}
+                <div className="flex min-w-0 flex-1 flex-col gap-3">
+                  <AdminField label="Image URL">
+                    <input
+                      value={img.src}
+                      onChange={(e) => {
+                        const images = [...form.images];
+                        images[index] = {
+                          ...img,
+                          src: e.target.value,
+                        } as ProjectImage;
+                        update("images", images);
+                      }}
+                      className={adminInputClassName}
+                    />
+                  </AdminField>
+                  <AdminField label="Alt text">
+                    <input
+                      value={img.alt}
+                      onChange={(e) => {
+                        const images = [...form.images];
+                        images[index] = { ...img, alt: e.target.value };
+                        update("images", images);
+                      }}
+                      className={adminInputClassName}
+                    />
+                  </AdminField>
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
+                    <Upload className="h-4 w-4" aria-hidden />
+                    {uploadingIndex === index ? "Uploading…" : "Upload image"}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      disabled={uploadingIndex !== null}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) void uploadImage(file, index);
+                      }}
+                    />
+                  </label>
+                </div>
+                {form.images.length > 1 ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      update(
+                        "images",
+                        form.images.filter((_, i) => i !== index)
+                      )
+                    }
+                    className="self-start text-sm text-red-600 dark:text-red-400"
+                  >
+                    Remove
+                  </button>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() =>
+            update("images", [
+              ...form.images,
+              { src: "", alt: form.title || "" },
+            ])
+          }
+          className="focus-ring mt-4 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground"
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          Add image
+        </button>
+      </AdminCard>
+
+      <AdminCard
+        title="Tech stack"
+        description="Names match svgl logos when known; optional custom logo URL per item."
+      >
+        <div className="tech-loop-panel mb-6 -mx-2 overflow-hidden rounded-xl border border-foreground/8 p-4">
+          <ProjectTechLoop
+            techStack={form.techStack
+              .filter((t) => t.name.trim())
+              .map((t) => ({
+                name: t.name,
+                ...(t.logoUrl?.trim() ? { logoUrl: t.logoUrl.trim() } : {}),
+              }))}
+            projectTitle={form.title || "Preview"}
+          />
+        </div>
+        <ul className="flex flex-col gap-3">
+          {form.techStack.map((tech, index) => (
+            <li key={index} className="flex flex-col gap-2 sm:flex-row">
+              <input
+                placeholder="e.g. Next.js"
+                value={tech.name}
+                onChange={(e) => {
+                  const techStack = [...form.techStack];
+                  techStack[index] = {
+                    ...tech,
+                    name: e.target.value,
+                  } as TechItem;
+                  update("techStack", techStack);
+                }}
+                className={adminInputClassName}
+              />
+              <input
+                placeholder="Custom logo URL (optional)"
+                value={tech.logoUrl ?? ""}
+                onChange={(e) => {
+                  const techStack = [...form.techStack];
+                  techStack[index] = {
+                    ...tech,
+                    logoUrl: e.target.value,
+                  } as TechItem;
+                  update("techStack", techStack);
+                }}
+                className={adminInputClassName}
+              />
+              <button
+                type="button"
+                aria-label="Remove tech"
+                onClick={() =>
+                  update(
+                    "techStack",
+                    form.techStack.filter((_, i) => i !== index)
+                  )
+                }
+                className="shrink-0 self-center p-2 text-foreground/45 hover:text-foreground"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => update("techStack", [...form.techStack, { name: "" }])}
+          className="focus-ring mt-3 inline-flex cursor-pointer items-center gap-2 text-sm font-medium"
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          Add technology
+        </button>
+      </AdminCard>
+
+      <AdminCard title="Highlights">
+        <ul className="flex flex-col gap-3">
+          {form.highlights.map((item, index) => (
+            <li key={index} className="flex gap-2">
+              <input
+                value={item}
+                onChange={(e) => {
+                  const highlights = [...form.highlights];
+                  highlights[index] = e.target.value;
+                  update("highlights", highlights);
+                }}
+                className={adminInputClassName}
+              />
+              <button
+                type="button"
+                aria-label="Remove highlight"
+                onClick={() =>
+                  update(
+                    "highlights",
+                    form.highlights.filter((_, i) => i !== index)
+                  )
+                }
+                className="shrink-0 p-2 text-foreground/45"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => update("highlights", [...form.highlights, ""])}
+          className="focus-ring mt-3 inline-flex items-center gap-2 text-sm font-medium"
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          Add highlight
+        </button>
+      </AdminCard>
+
+      <AdminCard title="Case studies">
+        <ul className="flex flex-col gap-8">
+          {form.caseStudies.map((study, index) => (
+            <li
+              key={study.id}
+              className="rounded-2xl border border-foreground/8 p-4"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-sm font-medium text-foreground/55">
+                  Case study {index + 1}
+                </span>
+                {form.caseStudies.length > 1 ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      update(
+                        "caseStudies",
+                        form.caseStudies.filter((_, i) => i !== index)
+                      )
+                    }
+                    className="text-sm text-red-600 dark:text-red-400"
+                  >
+                    Remove
+                  </button>
+                ) : null}
+              </div>
+              <div className="grid gap-4">
+                {(
+                  [
+                    ["title", "Title"],
+                    ["summary", "Summary"],
+                    ["challenge", "Challenge"],
+                    ["approach", "Approach"],
+                    ["outcome", "Outcome"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <AdminField key={key} label={label}>
+                    <textarea
+                      rows={key === "title" ? 1 : 3}
+                      value={study[key]}
+                      onChange={(e) => {
+                        const caseStudies = [...form.caseStudies];
+                        caseStudies[index] = {
+                          ...study,
+                          [key]: e.target.value,
+                        };
+                        update("caseStudies", caseStudies);
+                      }}
+                      className={adminInputClassName}
+                    />
+                  </AdminField>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() =>
+            update("caseStudies", [...form.caseStudies, emptyCaseStudy()])
+          }
+          className="focus-ring mt-4 inline-flex items-center gap-2 text-sm font-medium"
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          Add case study
+        </button>
+      </AdminCard>
+
+      <AdminCard title="Publishing">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+          <label className="flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              checked={form.published}
+              onChange={(e) => update("published", e.target.checked)}
+              className="h-4 w-4 rounded border-foreground/20"
+            />
+            <span className="text-sm font-medium">Published on portfolio</span>
+          </label>
+          <AdminField label="Sort order" className="sm:w-40">
+            <input
+              type="number"
+              min={0}
+              value={form.sortOrder}
+              onChange={(e) =>
+                update("sortOrder", Number.parseInt(e.target.value, 10) || 0)
+              }
+              className={adminInputClassName}
+            />
+          </AdminField>
+        </div>
+      </AdminCard>
+
+      {error ? (
+        <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      <div className="flex flex-wrap gap-3 pb-16">
+        <button
+          type="button"
+          disabled={saving}
+          onClick={() => void onSubmit()}
+          className="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-xl border border-foreground/10 bg-foreground px-5 py-2.5 text-sm font-medium text-background disabled:opacity-50"
+        >
+          {saving ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              Saving…
+            </>
+          ) : isEdit ? (
+            "Save changes"
+          ) : (
+            "Create project"
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => router.push("/admin")}
+          className="focus-ring cursor-pointer rounded-xl border border-foreground/10 px-5 py-2.5 text-sm font-medium hover:bg-foreground/5"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}

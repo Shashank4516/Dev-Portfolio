@@ -41,7 +41,29 @@ type ChipState = {
   height: number;
 };
 
-export function Stack(): ReactNode {
+type StackSize = "default" | "wide" | "embed";
+
+type StackProps = {
+  showHeading?: boolean;
+  /** Fills a card preview — matches parent radius, no nested border */
+  embed?: boolean;
+  size?: StackSize;
+};
+
+const STAGE_CLASS: Record<StackSize, string> = {
+  default:
+    "border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-40 w-full touch-none overflow-hidden rounded-4xl border sm:h-64",
+  wide: "bg-foreground/2 dark:bg-foreground/5 relative h-52 w-full touch-none overflow-hidden rounded-4xl sm:h-72 md:h-80",
+  embed:
+    "bg-foreground/2 dark:bg-foreground/5 relative h-44 w-full touch-none overflow-hidden rounded-2xl sm:h-60",
+};
+
+export function Stack({
+  showHeading = true,
+  embed = false,
+  size: sizeProp,
+}: StackProps): ReactNode {
+  const size: StackSize = sizeProp ?? (embed ? "embed" : "default");
   const containerRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLDivElement | null>(null);
   const chipRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -113,7 +135,12 @@ export function Stack(): ReactNode {
         const halfW = w / 2;
         const minX = WALL_PAD + halfW + 4;
         const maxX = width - WALL_PAD - halfW - 4;
-        const x = minX + Math.random() * Math.max(1, maxX - minX);
+        const span = Math.max(1, maxX - minX);
+        const slot = (i + 0.5) / CHIPS.length;
+        const x =
+          minX +
+          slot * span +
+          (Math.random() - 0.5) * Math.min(72, span * 0.12);
         const y = -80 - i * 60 - Math.random() * 120;
         const body = Bodies.rectangle(x, y, w, h, {
           chamfer: { radius: CHIP_RADIUS },
@@ -211,14 +238,20 @@ export function Stack(): ReactNode {
   }, [resetKey]);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-          Stack
-        </h3>
-      </div>
+    <div
+      className={
+        embed || size === "wide" ? "w-full" : "flex flex-col gap-3"
+      }
+    >
+      {showHeading ? (
+        <div className="flex items-center gap-3">
+          <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
+            Stack
+          </h3>
+        </div>
+      ) : null}
 
-      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-40 overflow-hidden rounded-4xl border sm:h-64">
+      <div className={STAGE_CLASS[size]}>
         <button
           type="button"
           onClick={() => setResetKey((k) => k + 1)}

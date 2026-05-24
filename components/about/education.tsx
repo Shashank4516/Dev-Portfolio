@@ -1,3 +1,4 @@
+import { EntryLogo } from "@/components/about/entry-logo";
 import type { ReactNode } from "react";
 
 type Entry = {
@@ -5,6 +6,7 @@ type Entry = {
   degree: string;
   period: string;
   slug?: string;
+  brand?: string;
 };
 
 const ENTRIES: Entry[] = [
@@ -12,16 +14,19 @@ const ENTRIES: Entry[] = [
     school: "Rhode Island School of Design",
     degree: "BFA, Graphic Design",
     period: "2013 – 2017",
+    brand: "#E63946",
   },
   {
     school: "Stanford University",
     degree: "HCI Certificate, d.school",
     period: "2018",
+    brand: "#8C1515",
   },
   {
     school: "Bruno Simon's Three.js Journey",
     degree: "WebGL & Shaders",
     period: "2022",
+    brand: "#0AE448",
   },
 ];
 
@@ -33,7 +38,7 @@ export function Education(): ReactNode {
       <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
         Education
       </h3>
-      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border p-2 sm:p-4">
+      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative overflow-hidden rounded-4xl border px-2 pt-2 pb-2 sm:px-4 sm:pt-4 sm:pb-4">
         <ul className="flex flex-col gap-2">
           {ENTRIES.map((entry) => (
             <li
@@ -41,9 +46,13 @@ export function Education(): ReactNode {
               className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
               style={{ minHeight: ROW_HEIGHT }}
             >
-              <SchoolLogo entry={entry} />
+              <EntryLogo
+                label={entry.school}
+                {...(entry.slug ? { slug: entry.slug } : {})}
+                {...(entry.brand ? { brand: entry.brand } : {})}
+              />
               <div className="flex min-w-0 flex-col">
-                <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
+                <span className="text-foreground line-clamp-1 text-[17px] font-semibold tracking-tight sm:text-[18px]">
                   {entry.school}
                 </span>
                 <span className="text-foreground/65 mt-0.5 text-[14px] tracking-tight sm:text-[15px]">
@@ -57,31 +66,5 @@ export function Education(): ReactNode {
         </ul>
       </div>
     </div>
-  );
-}
-
-function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
-  const initials = entry.school.charAt(0);
-  return (
-    <span
-      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
-      aria-hidden="true"
-      style={{ borderRadius: 14 }}
-    >
-      {entry.slug ? (
-        <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
-          alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
-          draggable={false}
-        />
-      ) : (
-        <span className="text-foreground/60 text-[18px] font-semibold tracking-tight">
-          {initials}
-        </span>
-      )}
-    </span>
   );
 }

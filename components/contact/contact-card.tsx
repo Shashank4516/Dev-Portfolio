@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { ContactCardCtas } from "./contact-card-ctas";
 import { FadeIn } from "@/components/ui/motion-primitives";
+import { siteConfig } from "@/lib/metadata";
 import { ShaderFlow } from "../shaders/shader-flow";
 
 const CARD_FADE_MASK =
@@ -42,7 +43,7 @@ export function ContactCard(): ReactNode {
               <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
                 <div className="flex items-center gap-3 opacity-75">
                   <SocialIcon
-                    href="mailto:hello@example.com"
+                    href={`mailto:${siteConfig.email}`}
                     label="Email"
                     lucideIcon={Mail}
                   />
@@ -62,7 +63,7 @@ export function ContactCard(): ReactNode {
                     2026 &copy; Built with Next.js
                   </p>
                   <p className="text-[12px] tracking-tight text-foreground/45">
-                    By React Bits Pro
+                    By Love ❤️
                   </p>
                 </div>
               </div>

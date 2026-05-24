@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Core project metadata (card + detail page header)
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  icon        String
+  iconLabel   String
+  title       String
+  tagline     String
+  description String
+  summary     String   @db.Text
+  meta        String
+  role        String
+  year        String
+  timeline    String
+  liveUrl     String?
+  imageRatio  Float    @default(1.3333333333)
+  published   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  images      ProjectImage[]
+  techItems   ProjectTechItem[]
+  highlights  ProjectHighlight[]
+  caseStudies CaseStudy[]
+
+  @@index([published, sortOrder])
+}
+
+/// Gallery / banner images for a project
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  src       String
+  alt       String
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+/// Tech stack entries (infinity scroller logos)
+model ProjectTechItem {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name      String
+  logoUrl   String?
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+/// Bullet highlights on the detail page
+model ProjectHighlight {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  text      String
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+/// Case study blocks on the detail page
+model CaseStudy {
+  id        String  @id
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  summary   String  @db.Text
+  challenge String  @db.Text
+  approach  String  @db.Text
+  outcome   String  @db.Text
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}

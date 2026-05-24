@@ -15,10 +15,10 @@ const SKILLS = [
 export function Skills(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
-      <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
+      <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
         What I do
       </h3>
-      <div className="rounded-4xl border border-foreground/5 bg-foreground/2 p-2 sm:p-4 dark:bg-foreground/5">
+      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative overflow-hidden rounded-4xl border px-2 pt-2 pb-2 sm:px-4 sm:pt-4 sm:pb-4">
         <div className="flex flex-wrap gap-3">
           {SKILLS.map((skill) => (
             <span

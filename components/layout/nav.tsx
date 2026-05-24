@@ -23,6 +23,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
+  { label: "Components", href: "/components" },
 ];
 
 function useIsMounted(): boolean {

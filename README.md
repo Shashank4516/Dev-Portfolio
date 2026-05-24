@@ -106,8 +106,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 │   ├── metadata.ts                  # SEO metadata utilities
 │   └── motion.tsx                   # Motion components & hooks
 └── public/
-    ├── josh.webp                    # Default portrait
-    ├── josh_wave.webp               # Hover portrait
+    ├── Shashank.webp                    # Default portrait
+    ├── Shashank_wave.webp               # Hover portrait
     ├── linkedin.svg                 # Social icon
     ├── x.svg                        # Social icon
     └── site.webmanifest             # PWA manifest
@@ -126,7 +126,7 @@ The default `siteConfig.url` is `https://example.com` — replace it with your p
 
 ### 2. Replace Brand & Portrait
 
-- Swap `public/josh.webp` and `public/josh_wave.webp` with your own default + hover portraits. Keep both files the same dimensions and aspect ratio for a clean morph.
+- Swap `public/Shashank.webp` and `public/Shashank_wave.webp` with your own default + hover portraits. Keep both files the same dimensions and aspect ratio for a clean morph.
 - Update headline, eyebrow, and subtitle copy in `components/hero/hero.tsx`.
 - Update social handles and email in `components/contact/contact-card.tsx` and `components/contact/contact-card-ctas.tsx`.
 

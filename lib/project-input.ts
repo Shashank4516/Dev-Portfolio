@@ -1,0 +1,35 @@
+import type { ProjectInput } from "@/lib/projects-repository";
+import type { ProjectPayload } from "@/lib/validations/project";
+import type { ProjectIconKey, TechItem } from "@/lib/projects-types";
+
+export function payloadToProjectInput(data: ProjectPayload): ProjectInput {
+  const techStack: TechItem[] = data.techStack.map((t) => {
+    const item: TechItem = { name: t.name };
+    if (t.logoUrl?.trim()) {
+      item.logoUrl = t.logoUrl.trim();
+    }
+    return item;
+  });
+
+  return {
+    slug: data.slug,
+    icon: data.icon as ProjectIconKey,
+    iconLabel: data.iconLabel,
+    title: data.title,
+    tagline: data.tagline,
+    description: data.description,
+    summary: data.summary,
+    meta: data.meta,
+    role: data.role,
+    year: data.year,
+    timeline: data.timeline,
+    imageRatio: data.imageRatio,
+    images: data.images,
+    techStack,
+    highlights: data.highlights,
+    caseStudies: data.caseStudies,
+    published: data.published,
+    sortOrder: data.sortOrder,
+    ...(data.liveUrl?.trim() ? { liveUrl: data.liveUrl.trim() } : {}),
+  };
+}

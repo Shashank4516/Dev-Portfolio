@@ -2,8 +2,11 @@ import { ContactCard } from "@/components/contact/contact-card";
 import { Projects } from "@/components/projects/projects";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { createMetadata } from "@/lib/metadata";
+import { listProjects } from "@/lib/projects-repository";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = createMetadata({
   title: "Projects",
@@ -11,7 +14,9 @@ export const metadata: Metadata = createMetadata({
   path: "/projects",
 });
 
-export default function ProjectsPage(): ReactNode {
+export default async function ProjectsPage(): Promise<ReactNode> {
+  const projects = await listProjects({ publishedOnly: true });
+
   return (
     <main id="main-content" className="flex flex-1 flex-col">
       <section className="mx-auto w-full max-w-275 px-6 pt-44 pb-16 sm:px-10 sm:pt-100 sm:pb-20">
@@ -24,7 +29,7 @@ export default function ProjectsPage(): ReactNode {
           </p>
         </FadeIn>
       </section>
-      <Projects />
+      <Projects projects={projects} />
       <ContactCard />
       <div className="h-12 sm:h-16" />
     </main>
