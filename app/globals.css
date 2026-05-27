@@ -315,6 +315,5 @@ html[data-theme-anim="1"]::view-transition-new(root) {
 }
 
 .component-card__preview > * {
-  display: block;
   width: 100%;
 }

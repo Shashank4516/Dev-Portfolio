@@ -42,7 +42,7 @@ export function ComponentCard({
         </header>
 
         <div
-          className="component-card__preview ring-foreground/5 relative w-full overflow-hidden rounded-2xl ring-1"
+          className="component-card__preview ring-foreground/5 relative h-52 w-full overflow-hidden rounded-2xl ring-1 sm:h-72 md:h-80"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
         >

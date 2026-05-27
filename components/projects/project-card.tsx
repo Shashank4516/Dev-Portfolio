@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
-import { getProjectIcon } from "@/lib/project-icons";
+import { ProjectIcon } from "@/lib/project-icons";
 import type { ProjectRecord } from "@/lib/projects-types";
 import { PROJECT_CARD_ASPECT_RATIO } from "@/lib/projects-types";
 
@@ -14,8 +14,6 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, index }: ProjectCardProps): ReactNode {
-  const Icon = getProjectIcon(project.icon);
-
   return (
     <FadeIn
       delay={Math.min(index * 0.06, 0.3)}
@@ -24,7 +22,11 @@ export function ProjectCard({ project, index }: ProjectCardProps): ReactNode {
       <article className="project-card flex flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
         <header className="flex items-center gap-2.5 px-1 pt-2">
           <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
+            <ProjectIcon
+              icon={project.icon}
+              className="h-3.5 w-3.5 text-foreground"
+              aria-hidden
+            />
           </span>
           <span className="text-sm font-medium tracking-tight text-foreground">
             {project.iconLabel}

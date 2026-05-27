@@ -33,6 +33,52 @@ export type ComponentRecord = {
 
 export const COMPONENTS: readonly ComponentRecord[] = [
   {
+    id: "customer-stats",
+    slug: "customer-stats",
+    title: "Customer stats",
+    tagline: "Avatar pill with animated counter",
+    description:
+      "Pixel-perfect stat pill from Figma — overlapping avatars + GSAP counter animation on scroll.",
+    summary:
+      "A compact, rounded stats badge built to match a Figma layout exactly: three overlapping customer avatars, a bold numeric count, and a supporting label. The count animates from 0 to its target value using GSAP + ScrollTrigger, respecting prefers-reduced-motion.",
+    previewImage: "/components/customer-stats-preview.png",
+    previewImageAlt:
+      "Customer stats pill preview showing overlapping avatars and an animated number",
+    imageRatio: "328 / 44",
+    category: "Animation",
+    meta: "Client · GSAP",
+    highlights: [
+      "Pixel-perfect spacing, radius, and typography from Figma",
+      "GSAP tween updates formatted integer text",
+      "ScrollTrigger runs once when entering view",
+      "Respects prefers-reduced-motion",
+    ],
+    npmPackage: null,
+    npmInstall: "npm install gsap @gsap/react",
+    dependencies: [
+      { name: "gsap", version: "^3.15.0" },
+      { name: "@gsap/react", version: "^2.1.2", note: "useGSAP hook" },
+    ],
+    importPath: "@/components/components/customer-stats",
+    copyPaths: [
+      "components/components/customer-stats.tsx",
+      "public/components/customer-stats/",
+    ],
+    manualInstall: `# Copy from this portfolio repo:
+
+components/components/customer-stats.tsx  →  your-project/components/customer-stats.tsx
+public/components/customer-stats/         →  your-project/public/components/customer-stats/
+
+Then update the import path to match your alias (e.g. @/components/customer-stats).`,
+    usageCode: `"use client";
+
+import { CustomerStats } from "@/components/components/customer-stats";
+
+export function HeroBadges() {
+  return <CustomerStats value={38182} label="Happy Customers" />;
+}`,
+  },
+  {
     id: "stack",
     slug: "stack",
     title: "Stack",

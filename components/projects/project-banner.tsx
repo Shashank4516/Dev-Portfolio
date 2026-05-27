@@ -10,7 +10,7 @@ const ARROW_EASE = [0.22, 1, 0.36, 1] as const;
 
 import { ShaderFlow } from "@/components/shaders/shader-flow";
 import { DottedPattern } from "@/components/ui/dotted-pattern";
-import { getProjectIcon } from "@/lib/project-icons";
+import { ProjectIcon } from "@/lib/project-icons";
 import {
   getPrimaryProjectImage,
   type ProjectRecord,
@@ -24,7 +24,6 @@ type ProjectBannerProps = {
 };
 
 export function ProjectBanner({ project }: ProjectBannerProps): ReactNode {
-  const Icon = getProjectIcon(project.icon);
   const hero = getPrimaryProjectImage(project);
 
   return (
@@ -94,9 +93,10 @@ export function ProjectBanner({ project }: ProjectBannerProps): ReactNode {
               <div className="flex min-w-0 flex-col gap-4 pr-0 sm:pr-28 md:pr-36">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-background">
-                    <Icon
+                    <ProjectIcon
+                      icon={project.icon}
                       className="h-4 w-4 text-foreground"
-                      aria-hidden="true"
+                      aria-hidden
                     />
                   </span>
                   <span className="text-sm font-medium tracking-tight text-foreground/70">

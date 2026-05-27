@@ -55,7 +55,7 @@ const STAGE_CLASS: Record<StackSize, string> = {
     "border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-40 w-full touch-none overflow-hidden rounded-4xl border sm:h-64",
   wide: "bg-foreground/2 dark:bg-foreground/5 relative h-52 w-full touch-none overflow-hidden rounded-4xl sm:h-72 md:h-80",
   embed:
-    "bg-foreground/2 dark:bg-foreground/5 relative h-44 w-full touch-none overflow-hidden rounded-2xl sm:h-60",
+    "bg-foreground/2 dark:bg-foreground/5 relative h-full w-full touch-none overflow-hidden rounded-2xl",
 };
 
 export function Stack({
@@ -240,7 +240,7 @@ export function Stack({
   return (
     <div
       className={
-        embed || size === "wide" ? "w-full" : "flex flex-col gap-3"
+        embed ? "h-full w-full" : size === "wide" ? "w-full" : "flex flex-col gap-3"
       }
     >
       {showHeading ? (

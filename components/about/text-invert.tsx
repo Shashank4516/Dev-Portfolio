@@ -24,7 +24,7 @@ const STAGE_CLASS: Record<TextInvertSize, string> = {
     "border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative w-full overflow-hidden rounded-4xl border",
   wide: "bg-foreground/2 dark:bg-foreground/5 relative w-full overflow-hidden rounded-4xl",
   embed:
-    "bg-foreground/2 dark:bg-foreground/5 relative w-full overflow-hidden rounded-2xl",
+    "bg-foreground/2 dark:bg-foreground/5 relative h-full w-full overflow-hidden rounded-2xl",
 };
 
 const SCROLL_CLASS: Record<TextInvertSize, string> = {
@@ -33,7 +33,7 @@ const SCROLL_CLASS: Record<TextInvertSize, string> = {
   wide:
     "text-invert-scroll text-invert-scroll--hidden relative h-52 overflow-y-auto sm:h-72 md:h-80",
   embed:
-    "text-invert-scroll text-invert-scroll--hidden relative h-44 overflow-y-auto sm:h-60",
+    "text-invert-scroll text-invert-scroll--hidden relative h-full overflow-y-auto",
 };
 
 /** Fills the first viewport — blank + scroll hint before headline. */
@@ -42,7 +42,7 @@ const INTRO_CLASS: Record<TextInvertSize, string> = {
     "flex min-h-52 shrink-0 flex-col items-center justify-center gap-2 sm:min-h-64",
   wide: "flex min-h-52 shrink-0 flex-col items-center justify-center gap-2 sm:min-h-72 md:min-h-80",
   embed:
-    "flex min-h-44 shrink-0 flex-col items-center justify-center gap-2 sm:min-h-60",
+    "flex min-h-full shrink-0 flex-col items-center justify-center gap-2",
 };
 
 const SPACER_BOTTOM_CLASS = "h-48 shrink-0 sm:h-56";
@@ -127,7 +127,9 @@ export function TextInvert({
   return (
     <div
       ref={rootRef}
-      className={embed || size === "wide" ? "w-full" : "flex flex-col gap-3"}
+      className={
+        embed ? "h-full w-full" : size === "wide" ? "w-full" : "flex flex-col gap-3"
+      }
     >
       {showHeading ? (
         <div className="flex items-center gap-3">

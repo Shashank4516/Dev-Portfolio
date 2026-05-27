@@ -25,7 +25,7 @@ export function ComponentDetailContent({
             Interact with the component below — same behavior as on the About
             page.
           </p>
-          <div className="mt-8 w-full">
+          <div className="relative mt-8 h-52 w-full overflow-hidden rounded-2xl sm:h-72 md:h-80">
             <ComponentLivePreview slug={component.slug} />
           </div>
         </section>
