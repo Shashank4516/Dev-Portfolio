@@ -1,15 +1,18 @@
 "use client";
 
 import { Loader2, Plus, Trash2, Upload } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useState, type ReactNode } from "react";
 
 import { AdminCard } from "@/components/admin/admin-card";
 import { AdminField, adminInputClassName } from "@/components/admin/admin-field";
+import { ImageCropEditor } from "@/components/admin/image-crop-editor";
 import { ProjectTechLoop } from "@/components/projects/project-tech-loop";
 import type { ProjectPayload } from "@/lib/validations/project";
+import { normalizeImageCrop } from "@/lib/project-image-style";
 import {
+  DEFAULT_IMAGE_CROP,
+  PROJECT_BANNER_ASPECT_RATIO,
   PROJECT_CARD_ASPECT_RATIO,
   PROJECT_ICON_KEYS,
   slugifyTitle,
@@ -51,7 +54,7 @@ function defaultForm(): ProjectPayload {
     timeline: "",
     liveUrl: "",
     imageRatio: PROJECT_CARD_ASPECT_RATIO,
-    images: [{ src: "", alt: "" }],
+    images: [{ src: "", alt: "", ...DEFAULT_IMAGE_CROP }],
     techStack: [{ name: "" }],
     highlights: [""],
     caseStudies: [emptyCaseStudy()],
@@ -75,7 +78,10 @@ function recordToPayload(project: ProjectRecord): ProjectPayload {
     timeline: project.timeline,
     liveUrl: project.liveUrl ?? "",
     imageRatio: PROJECT_CARD_ASPECT_RATIO,
-    images: project.images.length > 0 ? project.images : [{ src: "", alt: "" }],
+    images:
+      project.images.length > 0
+        ? project.images
+        : [{ src: "", alt: "", ...DEFAULT_IMAGE_CROP }],
     techStack:
       project.techStack.length > 0 ? project.techStack : [{ name: "" }],
     highlights: project.highlights.length > 0 ? project.highlights : [""],
@@ -151,8 +157,12 @@ export function ProjectForm({
       const images = [...prev.images];
       const current = images[index] ?? { src: "", alt: "" };
       images[index] = {
+        ...current,
         src: url,
         alt: current.alt || prev.title || "Project screenshot",
+        focalX: current.focalX ?? DEFAULT_IMAGE_CROP.focalX,
+        focalY: current.focalY ?? DEFAULT_IMAGE_CROP.focalY,
+        scale: current.scale ?? DEFAULT_IMAGE_CROP.scale,
       };
       return { ...prev, images };
     });
@@ -328,7 +338,7 @@ export function ProjectForm({
 
       <AdminCard
         title="Images"
-        description={`Gallery uses a fixed ${PROJECT_CARD_ASPECT_RATIO === 4 / 3 ? "4:3" : ""} aspect ratio on cards — same size for every project.`}
+        description="Gallery cards use a 16:10 frame. Drag to reposition and zoom after upload so nothing important is cropped on cards or the detail banner."
       >
         <ul className="flex flex-col gap-6">
           {form.images.map((img, index) => (
@@ -337,20 +347,6 @@ export function ProjectForm({
               className="rounded-2xl border border-foreground/8 p-4"
             >
               <div className="flex flex-col gap-4 lg:flex-row">
-                {img.src ? (
-                  <div
-                    className="relative w-full shrink-0 overflow-hidden rounded-xl bg-foreground/5 lg:w-56"
-                    style={{ aspectRatio: PROJECT_CARD_ASPECT_RATIO }}
-                  >
-                    <Image
-                      src={img.src}
-                      alt=""
-                      fill
-                      className="object-cover"
-                      sizes="224px"
-                    />
-                  </div>
-                ) : null}
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
                   <AdminField label="Image URL">
                     <input
@@ -391,6 +387,24 @@ export function ProjectForm({
                       }}
                     />
                   </label>
+                  {img.src ? (
+                    <ImageCropEditor
+                      src={img.src}
+                      aspectRatio={PROJECT_CARD_ASPECT_RATIO}
+                      bannerAspectRatio={PROJECT_BANNER_ASPECT_RATIO}
+                      crop={normalizeImageCrop(img)}
+                      onChange={(crop) => {
+                        const images = [...form.images];
+                        images[index] = {
+                          ...img,
+                          focalX: crop.focalX,
+                          focalY: crop.focalY,
+                          scale: crop.scale,
+                        };
+                        update("images", images);
+                      }}
+                    />
+                  ) : null}
                 </div>
                 {form.images.length > 1 ? (
                   <button
@@ -415,7 +429,7 @@ export function ProjectForm({
           onClick={() =>
             update("images", [
               ...form.images,
-              { src: "", alt: form.title || "" },
+              { src: "", alt: form.title || "", ...DEFAULT_IMAGE_CROP },
             ])
           }
           className="focus-ring mt-4 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground"
@@ -427,9 +441,9 @@ export function ProjectForm({
 
       <AdminCard
         title="Tech stack"
-        description="Names match svgl logos when known; optional custom logo URL per item."
+        description="Names match built-in or svgl SVG logos. Optional custom logo URL per item."
       >
-        <div className="tech-loop-panel mb-6 -mx-2 overflow-hidden rounded-xl border border-foreground/8 p-4">
+        <div className="mb-6 rounded-xl border border-foreground/8 bg-foreground/[0.02] p-4">
           <ProjectTechLoop
             techStack={form.techStack
               .filter((t) => t.name.trim())

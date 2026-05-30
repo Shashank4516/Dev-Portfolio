@@ -1,4 +1,3 @@
-import { Copy } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
@@ -61,24 +60,15 @@ export function ComponentDetailContent({
 
       <FadeIn delay={0.12}>
         <section className="mt-8 w-full rounded-4xl border border-foreground/5 bg-foreground/1.5 p-8 sm:p-10 md:p-12 dark:bg-foreground/3">
-          <div className="flex items-start gap-3">
-            <span className="border-foreground/10 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-background">
-              <Copy
-                className="h-4 w-4 text-foreground/70"
-                strokeWidth={2.25}
-                aria-hidden="true"
-              />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
-                Add to your project
-              </h2>
-              <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.55] tracking-tight text-foreground/60 sm:text-[16px]">
-                Install peer dependencies, then add the files with the CLI or
-                copy them manually from this repo. Follow the usage example
-                below for imports and markup.
-              </p>
-            </div>
+          <div>
+            <h2 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
+              Add to your project
+            </h2>
+            <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.55] tracking-tight text-foreground/60 sm:text-[16px]">
+              Install peer dependencies, then add the files with the CLI or copy
+              them manually from this repo. Follow the usage example below for
+              imports and markup.
+            </p>
           </div>
 
           <div className="mt-10 flex flex-col gap-8 border-t border-foreground/8 pt-10 sm:mt-12 sm:pt-12">

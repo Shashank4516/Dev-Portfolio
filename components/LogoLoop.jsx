@@ -158,7 +158,11 @@ export const LogoLoop = memo(
     renderItem,
     ariaLabel = 'Partner logos',
     className,
-    style
+    style,
+    /** Exactly 2 sequences for seamless scroll; viewport clamped to one sequence width (no side-by-side duplicates). */
+    seamlessLoop = false,
+    /** Spread logos across the full viewport width (for project tech stacks). */
+    seamlessLoopSpread = false
   }) => {
     const containerRef = useRef(null);
     const trackRef = useRef(null);
@@ -208,12 +212,22 @@ export const LogoLoop = memo(
           const copiesNeeded = Math.ceil(viewport / sequenceHeight) + ANIMATION_CONFIG.COPY_HEADROOM;
           setCopyCount(Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded));
         }
+      } else if (seamlessLoop && seamlessLoopSpread && containerWidth > 0) {
+        setSeqWidth(Math.ceil(containerWidth));
+        setCopyCount(ANIMATION_CONFIG.MIN_COPIES);
       } else if (sequenceWidth > 0) {
-        setSeqWidth(Math.ceil(sequenceWidth));
-        const copiesNeeded = Math.ceil(containerWidth / sequenceWidth) + ANIMATION_CONFIG.COPY_HEADROOM;
-        setCopyCount(Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded));
+        const width = Math.ceil(sequenceWidth);
+        setSeqWidth(width);
+        if (seamlessLoop) {
+          setCopyCount(ANIMATION_CONFIG.MIN_COPIES);
+        } else {
+          const copiesNeeded =
+            Math.ceil(containerWidth / sequenceWidth) +
+            ANIMATION_CONFIG.COPY_HEADROOM;
+          setCopyCount(Math.max(ANIMATION_CONFIG.MIN_COPIES, copiesNeeded));
+        }
       }
-    }, [isVertical]);
+    }, [isVertical, seamlessLoop, seamlessLoopSpread]);
 
     useResizeObserver(updateDimensions, [containerRef, seqRef], [logos, gap, logoHeight, isVertical]);
 
@@ -349,7 +363,13 @@ export const LogoLoop = memo(
       () =>
         Array.from({ length: copyCount }, (_, copyIndex) => (
           <ul
-            className={cx('flex items-center', isVertical && 'flex-col')}
+            className={cx(
+              'flex items-center',
+              isVertical && 'flex-col',
+              seamlessLoopSpread &&
+                !isVertical &&
+                'w-full min-w-full justify-evenly'
+            )}
             key={`copy-${copyIndex}`}
             role="list"
             aria-hidden={copyIndex > 0}
@@ -358,7 +378,7 @@ export const LogoLoop = memo(
             {logos.map((item, itemIndex) => renderLogoItem(item, `${copyIndex}-${itemIndex}`))}
           </ul>
         )),
-      [copyCount, logos, renderLogoItem, isVertical]
+      [copyCount, logos, renderLogoItem, isVertical, seamlessLoopSpread]
     );
 
     const containerStyle = useMemo(
@@ -368,10 +388,17 @@ export const LogoLoop = memo(
             ? undefined
             : toCssLength(width)
           : (toCssLength(width) ?? '100%'),
+        ...(seamlessLoop && !seamlessLoopSpread && !isVertical && seqWidth > 0
+          ? {
+              maxWidth: seqWidth,
+              marginLeft: 'auto',
+              marginRight: 'auto'
+            }
+          : {}),
         ...cssVariables,
         ...style
       }),
-      [width, cssVariables, style, isVertical]
+      [width, cssVariables, style, isVertical, seamlessLoop, seamlessLoopSpread, seqWidth]
     );
 
     return (

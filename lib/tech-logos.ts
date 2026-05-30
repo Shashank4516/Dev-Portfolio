@@ -1,3 +1,19 @@
+/** Local brand assets (override svgl / simpleicons when set) */
+export const TECH_CUSTOM_LOGOS: Record<string, string> = {
+  React: "/tech/react.png",
+  "Next.js": "/tech/nextjs.png",
+};
+
+/** PNG/SVG assets that need inversion on dark backgrounds */
+const TECH_INVERT_IN_DARK = new Set(["Next.js"]);
+
+export function getTechLogoImageClass(name: string): string {
+  if (TECH_INVERT_IN_DARK.has(name)) {
+    return "dark:invert";
+  }
+  return "";
+}
+
 /** svgl.app library slugs — https://svgl.app */
 const TECH_SLUGS: Record<string, string> = {
   "Next.js": "nextdotjs",
@@ -25,9 +41,16 @@ const TECH_SLUGS: Record<string, string> = {
   Motion: "framer",
 };
 
-export function getTechSvgUrl(name: string): string | null {
+export function getTechLogoUrl(name: string): string | null {
+  const custom = TECH_CUSTOM_LOGOS[name];
+  if (custom) return custom;
   const slug = TECH_SLUGS[name];
   return slug ? `https://svgl.app/library/${slug}.svg` : null;
+}
+
+/** @deprecated Use getTechLogoUrl */
+export function getTechSvgUrl(name: string): string | null {
+  return getTechLogoUrl(name);
 }
 
 export function getTechNamesFromStack(

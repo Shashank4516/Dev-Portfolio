@@ -23,6 +23,12 @@ export type CaseStudy = {
 export type ProjectImage = {
   src: string;
   alt: string;
+  /** Horizontal focal point for object-position (0–100). Default 50. */
+  focalX?: number;
+  /** Vertical focal point for object-position (0–100). Default 50. */
+  focalY?: number;
+  /** Zoom multiplier (1–3). Default 1. */
+  scale?: number;
 };
 
 export type ProjectRecord = {
@@ -48,8 +54,17 @@ export type ProjectRecord = {
   sortOrder?: number;
 };
 
-/** Uniform card image ratio for the projects grid */
-export const PROJECT_CARD_ASPECT_RATIO = 4 / 3;
+/** Uniform card image ratio for the projects grid (wider than 4:3 — less cropping) */
+export const PROJECT_CARD_ASPECT_RATIO = 16 / 10;
+
+/** Project detail hero banner */
+export const PROJECT_BANNER_ASPECT_RATIO = 16 / 9;
+
+export const DEFAULT_IMAGE_CROP = {
+  focalX: 50,
+  focalY: 50,
+  scale: 1,
+} as const;
 
 export const PROJECT_ICON_KEYS: ProjectIconKey[] = [
   "sparkles",

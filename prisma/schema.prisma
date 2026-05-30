@@ -22,7 +22,7 @@ model Project {
   year        String
   timeline    String
   liveUrl     String?
-  imageRatio  Float    @default(1.3333333333)
+  imageRatio  Float    @default(1.6)
   published   Boolean  @default(false)
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
@@ -43,6 +43,9 @@ model ProjectImage {
   project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   src       String
   alt       String
+  focalX    Float   @default(50)
+  focalY    Float   @default(50)
+  scale     Float   @default(1)
   sortOrder Int     @default(0)
 
   @@index([projectId, sortOrder])

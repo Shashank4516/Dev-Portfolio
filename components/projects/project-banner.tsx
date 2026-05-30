@@ -2,13 +2,14 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 const ARROW_EASE = [0.22, 1, 0.36, 1] as const;
 
+import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
 import { ShaderFlow } from "@/components/shaders/shader-flow";
+import { PROJECT_BANNER_ASPECT_RATIO } from "@/lib/projects-types";
 import { DottedPattern } from "@/components/ui/dotted-pattern";
 import { ProjectIcon } from "@/lib/project-icons";
 import {
@@ -54,14 +55,15 @@ export function ProjectBanner({ project }: ProjectBannerProps): ReactNode {
               />
             </div>
 
-            <div className="relative z-10 aspect-[21/9] min-h-[14rem] w-full overflow-hidden sm:min-h-[18rem]">
-              <Image
-                src={hero.src}
-                alt={hero.alt}
+            <div
+              className="relative z-10 min-h-[14rem] w-full overflow-hidden sm:min-h-[18rem]"
+              style={{ aspectRatio: PROJECT_BANNER_ASPECT_RATIO }}
+            >
+              <CroppedProjectImage
+                image={hero}
                 fill
                 priority
                 sizes="(min-width: 1280px) 1200px, 100vw"
-                className="object-cover"
               />
               <div
                 aria-hidden="true"

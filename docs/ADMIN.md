@@ -34,7 +34,7 @@ Manage projects at **`/admin`** without editing `lib/projects-data.ts`.
 
 - Project CRUD: images, copy, tech stack, case studies, live URL
 - **Tech loop preview** in the editor (svgl logos + optional custom logo URL)
-- **Uniform 4:3 card images** on the public grid
+- **Uniform 16:10 card images** on the public grid, with drag/zoom crop in the admin form
 - **Draft / published** toggle
 - Image upload → `public/uploads/projects/` (local/Railway Node deploy)
 - Public site uses **ISR (60s)** + revalidate on save

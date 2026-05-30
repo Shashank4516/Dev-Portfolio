@@ -3,6 +3,9 @@ import { z } from "zod";
 const projectImageSchema = z.object({
   src: z.string().url().or(z.string().startsWith("/")),
   alt: z.string().min(1).max(300),
+  focalX: z.number().min(0).max(100).optional(),
+  focalY: z.number().min(0).max(100).optional(),
+  scale: z.number().min(1).max(3).optional(),
 });
 
 const techItemSchema = z.object({

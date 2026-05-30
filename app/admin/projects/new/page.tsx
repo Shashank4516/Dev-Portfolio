@@ -8,7 +8,7 @@ export default function NewProjectPage(): ReactNode {
   return (
     <AdminShell
       title="New project"
-      description="Add images, copy, tech stack, and case studies. Card images use a uniform 4:3 ratio."
+      description="Add images, copy, tech stack, and case studies. Upload then drag to crop for 16:10 cards and the detail banner."
     >
       <DbStatusBanner />
       <ProjectForm />

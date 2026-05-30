@@ -48,7 +48,7 @@ export function ProjectDetailContent({
               Tools and technologies used to design, build, and ship this
               project.
             </p>
-            <div className="tech-loop-panel mt-6 -mx-2 overflow-hidden sm:-mx-4">
+            <div className="mt-6">
               <ProjectTechLoop
                 techStack={project.techStack}
                 projectTitle={project.title}
@@ -69,7 +69,6 @@ export function ProjectDetailContent({
                 <CaseStudyEntry
                   key={study.id}
                   study={study}
-                  index={index + 1}
                   isLast={index === project.caseStudies.length - 1}
                 />
               ))}
@@ -83,11 +82,9 @@ export function ProjectDetailContent({
 
 function CaseStudyEntry({
   study,
-  index,
   isLast,
 }: {
   study: CaseStudy;
-  index: number;
   isLast: boolean;
 }): ReactNode {
   return (
@@ -98,21 +95,13 @@ function CaseStudyEntry({
           : "list-none border-b border-foreground/6 pb-10 sm:pb-12"
       }
     >
-      <div className="flex items-start gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-background text-sm font-medium tabular-nums text-foreground/70"
-        >
-          {String(index).padStart(2, "0")}
-        </span>
-        <div className="min-w-0 flex-1">
-          <h4 className="text-[1.2rem] font-medium leading-tight tracking-tight text-foreground sm:text-[1.3rem]">
-            {study.title}
-          </h4>
-          <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.55] tracking-tight text-foreground/65 sm:text-[16px]">
-            {study.summary}
-          </p>
-        </div>
+      <div>
+        <h4 className="text-[1.2rem] font-medium leading-tight tracking-tight text-foreground sm:text-[1.3rem]">
+          {study.title}
+        </h4>
+        <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.55] tracking-tight text-foreground/65 sm:text-[16px]">
+          {study.summary}
+        </p>
       </div>
 
       <dl className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">

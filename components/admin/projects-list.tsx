@@ -1,12 +1,13 @@
 "use client";
 
 import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
 import { AdminCard } from "@/components/admin/admin-card";
+import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
+import { PROJECT_CARD_ASPECT_RATIO } from "@/lib/projects-types";
 import { getPrimaryProjectImage } from "@/lib/projects-types";
 import type { ProjectRecord } from "@/lib/projects-types";
 
@@ -56,14 +57,11 @@ export function ProjectsList({ projects }: ProjectsListProps): ReactNode {
           <li key={project.id}>
             <AdminCard className="!p-4 sm:!p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl bg-foreground/5">
-                  <Image
-                    src={cover.src}
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="128px"
-                  />
+                <div
+                  className="relative w-32 shrink-0 overflow-hidden rounded-xl bg-foreground/5"
+                  style={{ aspectRatio: PROJECT_CARD_ASPECT_RATIO }}
+                >
+                  <CroppedProjectImage image={cover} fill sizes="128px" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

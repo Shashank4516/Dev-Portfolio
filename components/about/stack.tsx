@@ -19,8 +19,20 @@ const CHIPS: Chip[] = [
     fg: "#ffffff",
     iconUrl: "https://svgl.app/library/figma.svg",
   },
-  { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
-  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
+  {
+    label: "React",
+    slug: "react",
+    bg: "#1FB6CB",
+    fg: "#ffffff",
+    iconUrl: "/tech/react.png",
+  },
+  {
+    label: "Next.js",
+    slug: "nextdotjs",
+    bg: "#1f1f1f",
+    fg: "#ffffff",
+    iconUrl: "/tech/nextjs.png",
+  },
   { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
   { label: "shadcn/ui", slug: "shadcnui", bg: "#5b54ff", fg: "#ffffff" },
   { label: "Cursor", slug: "cursor", bg: "#111111", fg: "#ffffff" },
@@ -319,7 +331,7 @@ function ChipPill({ chip }: { chip: Chip }): ReactNode {
           alt=""
           width={18}
           height={18}
-          className="h-5 w-5"
+          className={`h-5 w-5 ${chip.label === "Next.js" ? "dark:invert" : ""}`}
           draggable={false}
         />
       </span>

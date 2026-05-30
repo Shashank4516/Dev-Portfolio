@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
 import {
   useCallback,
   useRef,
@@ -180,13 +180,11 @@ export function ProjectCardGallery({
               className="relative h-full w-full shrink-0 grow-0 basis-full"
               aria-hidden={hasMultiple ? i !== index : undefined}
             >
-              <Image
-                src={img.src}
-                alt={img.alt}
+              <CroppedProjectImage
+                image={img}
                 fill
                 draggable={false}
                 sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-                className="object-cover"
                 priority={priority && i === 0}
               />
             </div>

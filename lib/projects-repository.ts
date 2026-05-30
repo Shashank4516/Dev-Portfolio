@@ -50,7 +50,13 @@ function mapRow(row: ProjectWithRelations): ProjectRecord {
     timeline: row.timeline,
     ...(row.liveUrl ? { liveUrl: row.liveUrl } : {}),
     imageRatio: row.imageRatio,
-    images: row.images.map((img) => ({ src: img.src, alt: img.alt })),
+    images: row.images.map((img) => ({
+      src: img.src,
+      alt: img.alt,
+      focalX: img.focalX,
+      focalY: img.focalY,
+      scale: img.scale,
+    })),
     techStack: row.techItems.map((t) => ({
       name: t.name,
       ...(t.logoUrl ? { logoUrl: t.logoUrl } : {}),
@@ -92,6 +98,9 @@ function nestedCreateData(data: ProjectInput): Prisma.ProjectCreateInput {
       create: data.images.map((img, i) => ({
         src: img.src,
         alt: img.alt,
+        focalX: img.focalX ?? 50,
+        focalY: img.focalY ?? 50,
+        scale: img.scale ?? 1,
         sortOrder: i,
       })),
     },
@@ -144,6 +153,9 @@ function nestedUpdateData(data: ProjectInput): Prisma.ProjectUpdateInput {
       create: data.images.map((img, i) => ({
         src: img.src,
         alt: img.alt,
+        focalX: img.focalX ?? 50,
+        focalY: img.focalY ?? 50,
+        scale: img.scale ?? 1,
         sortOrder: i,
       })),
     },
