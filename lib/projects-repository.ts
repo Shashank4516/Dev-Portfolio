@@ -8,6 +8,7 @@ import type {
   ProjectIconKey,
   ProjectRecord,
 } from "@/lib/projects-types";
+import { PROJECT_ICON_KEYS } from "@/lib/projects-types";
 
 const projectInclude = {
   images: { orderBy: { sortOrder: "asc" as const } },
@@ -21,15 +22,7 @@ type ProjectWithRelations = Prisma.ProjectGetPayload<{
 }>;
 
 function parseIcon(icon: string): ProjectIconKey {
-  const keys: ProjectIconKey[] = [
-    "sparkles",
-    "compass",
-    "line-chart",
-    "wand",
-    "layers",
-    "bot",
-  ];
-  return keys.includes(icon as ProjectIconKey)
+  return PROJECT_ICON_KEYS.includes(icon as ProjectIconKey)
     ? (icon as ProjectIconKey)
     : "sparkles";
 }

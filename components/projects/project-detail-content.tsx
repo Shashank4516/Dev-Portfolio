@@ -64,11 +64,12 @@ export function ProjectDetailContent({
               How we framed the problem, what we tried, and what changed.
             </p>
 
-            <ol className="mt-8 flex flex-col gap-10 sm:gap-12">
+            <ol className="mt-8 flex max-w-[72ch] flex-col gap-10 sm:gap-12">
               {project.caseStudies.map((study, index) => (
                 <CaseStudyEntry
                   key={study.id}
                   study={study}
+                  number={index + 1}
                   isLast={index === project.caseStudies.length - 1}
                 />
               ))}
@@ -80,13 +81,37 @@ export function ProjectDetailContent({
   );
 }
 
+const CASE_STUDY_POINT_KEYS = [
+  { key: "challenge" as const, label: "Challenge" },
+  { key: "approach" as const, label: "Approach" },
+  { key: "outcome" as const, label: "Outcome" },
+];
+
+function caseStudyPoints(
+  study: CaseStudy
+): { key: string; label: string; body: string }[] {
+  return CASE_STUDY_POINT_KEYS.map(({ key, label }) => ({
+    key,
+    label,
+    body: study[key],
+  })).filter((point) => point.body.trim().length > 0);
+}
+
+function formatCaseStudyNumber(number: number): string {
+  return String(number).padStart(2, "0");
+}
+
 function CaseStudyEntry({
   study,
+  number,
   isLast,
 }: {
   study: CaseStudy;
+  number: number;
   isLast: boolean;
 }): ReactNode {
+  const points = caseStudyPoints(study);
+
   return (
     <li
       className={
@@ -95,39 +120,47 @@ function CaseStudyEntry({
           : "list-none border-b border-foreground/6 pb-10 sm:pb-12"
       }
     >
-      <div>
-        <h4 className="text-[1.2rem] font-medium leading-tight tracking-tight text-foreground sm:text-[1.3rem]">
-          {study.title}
-        </h4>
-        <p className="mt-3 max-w-[65ch] text-[15px] leading-[1.55] tracking-tight text-foreground/65 sm:text-[16px]">
+      <p className="font-serif text-[13px] font-medium tracking-[0.18em] text-foreground/40 tabular-nums sm:text-[14px]">
+        {formatCaseStudyNumber(number)}
+      </p>
+
+      <h4 className="mt-2 text-[1.2rem] font-medium leading-[1.25] tracking-tight text-foreground sm:text-[1.3rem]">
+        {study.title}
+      </h4>
+
+      {study.summary.trim().length > 0 ? (
+        <p className="mt-3 text-[15px] leading-[1.55] tracking-tight text-foreground/65 sm:text-[16px]">
           {study.summary}
         </p>
-      </div>
+      ) : null}
 
-      <dl className="mt-8 grid gap-6 md:grid-cols-3 md:gap-8">
-        <CaseStudyBlock label="Challenge" body={study.challenge} />
-        <CaseStudyBlock label="Approach" body={study.approach} />
-        <CaseStudyBlock label="Outcome" body={study.outcome} />
-      </dl>
+      {points.length > 0 ? (
+        <ul
+          className={[
+            "flex flex-col gap-3",
+            study.summary.trim().length > 0 ? "mt-6" : "mt-4",
+          ].join(" ")}
+        >
+          {points.map((point) => (
+            <li
+              key={`${study.id}-${point.key}`}
+              className="flex gap-3 text-[15px] leading-[1.5] tracking-tight text-foreground/80 sm:text-[16px]"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"
+              />
+              <span>
+                <span className="font-medium text-foreground">
+                  {point.label}
+                </span>
+                <span className="text-foreground/45"> — </span>
+                {point.body}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </li>
-  );
-}
-
-function CaseStudyBlock({
-  label,
-  body,
-}: {
-  label: string;
-  body: string;
-}): ReactNode {
-  return (
-    <div className="min-w-0">
-      <dt className="text-[12px] font-medium uppercase tracking-widest text-foreground/45">
-        {label}
-      </dt>
-      <dd className="mt-2 text-[15px] leading-[1.6] tracking-tight text-foreground/80 sm:text-[16px]">
-        {body}
-      </dd>
-    </div>
   );
 }

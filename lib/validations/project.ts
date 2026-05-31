@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { PROJECT_ICON_KEYS } from "@/lib/projects-types";
+
 const projectImageSchema = z.object({
   src: z.string().url().or(z.string().startsWith("/")),
   alt: z.string().min(1).max(300),
@@ -28,14 +30,12 @@ export const projectPayloadSchema = z.object({
     .min(1)
     .max(80)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-  icon: z.enum([
-    "sparkles",
-    "compass",
-    "line-chart",
-    "wand",
-    "layers",
-    "bot",
-  ]),
+  icon: z.enum(
+    PROJECT_ICON_KEYS as unknown as [
+      (typeof PROJECT_ICON_KEYS)[number],
+      ...(typeof PROJECT_ICON_KEYS)[number][],
+    ]
+  ),
   iconLabel: z.string().min(1).max(80),
   title: z.string().min(1).max(120),
   tagline: z.string().min(1).max(300),

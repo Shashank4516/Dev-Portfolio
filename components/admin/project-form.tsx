@@ -8,6 +8,7 @@ import { AdminCard } from "@/components/admin/admin-card";
 import { AdminField, adminInputClassName } from "@/components/admin/admin-field";
 import { ImageCropEditor } from "@/components/admin/image-crop-editor";
 import { ProjectTechLoop } from "@/components/projects/project-tech-loop";
+import { ProjectIcon } from "@/lib/project-icons";
 import type { ProjectPayload } from "@/lib/validations/project";
 import { normalizeImageCrop } from "@/lib/project-image-style";
 import {
@@ -17,7 +18,6 @@ import {
   PROJECT_ICON_KEYS,
   slugifyTitle,
   type CaseStudy,
-  type ProjectIconKey,
   type ProjectImage,
   type ProjectRecord,
   type TechItem,
@@ -242,19 +242,36 @@ export function ProjectForm({
             />
           </AdminField>
           <AdminField label="Icon">
-            <select
-              value={form.icon}
-              onChange={(e) =>
-                update("icon", e.target.value as ProjectIconKey)
-              }
-              className={adminInputClassName}
+            <div
+              className="flex flex-wrap gap-2"
+              role="radiogroup"
+              aria-label="Project icon"
             >
-              {PROJECT_ICON_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {key}
-                </option>
-              ))}
-            </select>
+              {PROJECT_ICON_KEYS.map((key) => {
+                const selected = form.icon === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    aria-label={key}
+                    title={key}
+                    onClick={() => update("icon", key)}
+                    className={[
+                      "focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-colors",
+                      selected
+                        ? "border-foreground bg-foreground/8 text-foreground"
+                        : "border-foreground/10 bg-background text-foreground/70 hover:border-foreground/20 hover:bg-foreground/4",
+                    ].join(" ")}
+                  >
+                    <span className="inline-flex h-4 w-4 items-center justify-center">
+                      <ProjectIcon icon={key} className="h-4 w-4" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </AdminField>
           <AdminField label="Role">
             <input

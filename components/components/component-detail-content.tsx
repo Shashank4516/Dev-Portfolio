@@ -2,17 +2,40 @@ import type { ReactNode } from "react";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
 import type { ComponentRecord } from "@/lib/components-data";
+import { getManualInstallBundle } from "@/lib/get-manual-install-files";
+import { highlightInstallCode, highlightManualInstallBundle } from "@/lib/highlight-install-blocks";
 
 import { ComponentInstallBlock } from "./component-install-block";
 import { ComponentLivePreview } from "./component-live-preview";
+import { ComponentManualInstall } from "./component-manual-install";
 
 type ComponentDetailContentProps = {
   component: ComponentRecord;
 };
 
-export function ComponentDetailContent({
+export async function ComponentDetailContent({
   component,
-}: ComponentDetailContentProps): ReactNode {
+}: ComponentDetailContentProps): Promise<ReactNode> {
+  const manualInstallBundle = getManualInstallBundle(component.slug);
+  const manualInstall = manualInstallBundle
+    ? await highlightManualInstallBundle(manualInstallBundle)
+    : null;
+
+  const [npmInstallHtml, cliInstallHtml, usageCodeHtml, copyPathsHtml] =
+    await Promise.all([
+      highlightInstallCode(component.npmInstall, "npm"),
+      component.cliInstall
+        ? highlightInstallCode(component.cliInstall, "cli")
+        : Promise.resolve(""),
+      highlightInstallCode(component.usageCode, "usage.tsx"),
+      component.copyPaths.length > 0
+        ? highlightInstallCode(
+            `# Files in this portfolio repo:\n${component.copyPaths.join("\n")}`,
+            "paths"
+          )
+        : Promise.resolve(""),
+    ]);
+
   return (
     <div className="mx-auto w-full max-w-275 px-6 pb-20 sm:px-10 sm:pb-28">
       <FadeIn>
@@ -75,6 +98,7 @@ export function ComponentDetailContent({
             <ComponentInstallBlock
               label="1. Install dependencies"
               code={component.npmInstall}
+              highlightedHtml={npmInstallHtml}
             />
 
             {component.dependencies.length > 0 ? (
@@ -111,34 +135,37 @@ export function ComponentDetailContent({
               <ComponentInstallBlock
                 label="2. Install via CLI (recommended)"
                 code={component.cliInstall}
+                highlightedHtml={cliInstallHtml}
               />
             ) : null}
 
-            {component.manualInstall ? (
-              <ComponentInstallBlock
-                label={
-                  component.npmPackage
+            {manualInstall ? (
+              <div>
+                <h3 className="text-[13px] font-medium uppercase tracking-widest text-foreground/45">
+                  {component.npmPackage
                     ? "3. Manual installation"
-                    : "2. Manual installation"
-                }
-                code={component.manualInstall}
-              />
+                    : "2. Manual installation"}
+                </h3>
+                <ComponentManualInstall {...manualInstall} />
+              </div>
             ) : component.copyPaths.length > 0 ? (
               <ComponentInstallBlock
                 label={
                   component.npmPackage ? "3. Copy from repo" : "2. Copy from repo"
                 }
                 code={`# Files in this portfolio repo:\n${component.copyPaths.join("\n")}`}
+                highlightedHtml={copyPathsHtml}
               />
             ) : null}
 
             <ComponentInstallBlock
               label={
-                component.manualInstall || component.npmPackage
+                manualInstall || component.npmPackage
                   ? "4. Use in your app"
                   : "3. Use in your app"
               }
               code={component.usageCode}
+              highlightedHtml={usageCodeHtml}
             />
           </div>
         </section>

@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
+  // Shiki is server-only; keep it out of the client/Turbopack graph
+  serverExternalPackages: ["shiki"],
   images: {
     remotePatterns: [
       {

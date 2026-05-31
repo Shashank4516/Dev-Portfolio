@@ -4,7 +4,8 @@ export type ProjectIconKey =
   | "line-chart"
   | "wand"
   | "layers"
-  | "bot";
+  | "bot"
+  | "figma";
 
 export type TechItem = {
   name: string;
@@ -73,6 +74,7 @@ export const PROJECT_ICON_KEYS: ProjectIconKey[] = [
   "wand",
   "layers",
   "bot",
+  "figma",
 ];
 
 export function getPrimaryProjectImage(

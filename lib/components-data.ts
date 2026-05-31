@@ -23,8 +23,6 @@ export type ComponentRecord = {
   npmInstall: string;
   /** Optional CLI add command (when npmPackage is set) */
   cliInstall?: string;
-  /** Copy-from-repo instructions when not using the CLI */
-  manualInstall?: string;
   dependencies: ComponentDependency[];
   usageCode: string;
   importPath: string;
@@ -64,12 +62,6 @@ export const COMPONENTS: readonly ComponentRecord[] = [
       "components/components/customer-stats.tsx",
       "public/components/customer-stats/",
     ],
-    manualInstall: `# Copy from this portfolio repo:
-
-components/components/customer-stats.tsx  →  your-project/components/customer-stats.tsx
-public/components/customer-stats/         →  your-project/public/components/customer-stats/
-
-Then update the import path to match your alias (e.g. @/components/customer-stats).`,
     usageCode: `"use client";
 
 import { CustomerStats } from "@/components/components/customer-stats";
@@ -107,11 +99,6 @@ export function HeroBadges() {
     ],
     importPath: "@/components/about/stack",
     copyPaths: ["components/about/stack.tsx"],
-    manualInstall: `# Copy from this portfolio repo:
-
-components/about/stack.tsx  →  your-project/components/stack.tsx
-
-Align the import path with your tsconfig alias (e.g. @/components/stack).`,
     usageCode: `import { Stack } from "@/components/about/stack";
 
 export default function AboutSection() {
@@ -148,24 +135,6 @@ export default function AboutSection() {
     cliInstall: `npx @shashank-portfolio/cli add text-invert --framework next
 # or
 npx @shashank-portfolio/cli add text-invert --framework vite`,
-    manualInstall: `# Copy core files from this portfolio repo:
-
-# Next.js → your project
-packages/cli/registry/text-invert/split-text.ts       →  lib/split-text.ts
-packages/cli/registry/text-invert/text-invert.ts       →  lib/text-invert.ts
-packages/cli/registry/text-invert/use-text-invert.ts   →  lib/use-text-invert.ts
-packages/cli/registry/text-invert/text-invert.css      →  styles/text-invert.css
-
-# Vite + React → your project (use src/ prefix)
-packages/cli/registry/text-invert/split-text.ts       →  src/lib/split-text.ts
-packages/cli/registry/text-invert/text-invert.ts       →  src/lib/text-invert.ts
-packages/cli/registry/text-invert/use-text-invert.ts   →  src/lib/use-text-invert.ts
-packages/cli/registry/text-invert/text-invert.css      →  src/styles/text-invert.css
-
-# Next.js only: add "use client"; as the first line of use-text-invert.ts
-
-# Import CSS in app/layout.tsx (Next) or src/main.tsx (Vite):
-import "@/styles/text-invert.css";`,
     dependencies: [
       { name: "gsap", version: "^3.13.0" },
       { name: "@gsap/react", version: "^2.1.0", note: "useTextInvert hook" },

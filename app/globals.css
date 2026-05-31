@@ -317,3 +317,30 @@ html[data-theme-anim="1"]::view-transition-new(root) {
 .component-card__preview > * {
   width: 100%;
 }
+
+/* Install guide syntax highlighting (Shiki inline colors) */
+.install-code,
+.install-code-theme {
+  color: unset;
+}
+
+.install-code .install-code-pre,
+.install-code-theme .install-code-pre {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  overflow: visible;
+}
+
+.install-code .install-code-inner,
+.install-code-theme .install-code-inner {
+  display: block;
+  font-family: var(--font-mono);
+  background: transparent !important;
+}
+
+.install-code .line,
+.install-code-theme .line {
+  display: block;
+  min-height: 1.55em;
+}
