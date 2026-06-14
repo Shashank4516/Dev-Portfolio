@@ -21,8 +21,7 @@ export default function ComponentsPage(): ReactNode {
             Components
           </h1>
           <p className="max-w-[38ch] text-[20px] leading-[1.4] tracking-tight text-foreground/65 sm:text-[22px]">
-            Preview interactive pieces from this portfolio and see how to add
-            them to your codebase.
+           Try each one live. Take the code. Make it yours.
           </p>
         </FadeIn>
       </section>

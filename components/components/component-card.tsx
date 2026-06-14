@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import type { ComponentRecord } from "@/lib/components-data";
 
-import { ComponentLivePreview } from "./component-live-preview";
+import { ComponentLazyPreview } from "./component-lazy-preview";
 
 type ComponentCardProps = {
   component: ComponentRecord;
@@ -46,7 +46,7 @@ export function ComponentCard({
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
         >
-          <ComponentLivePreview slug={component.slug} variant="embed" />
+          <ComponentLazyPreview slug={component.slug} />
         </div>
 
         <div className="flex flex-col gap-2.5 px-1 pb-1">

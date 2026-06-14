@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
 
@@ -8,12 +9,29 @@ import { DottedPattern } from "@/components/ui/dotted-pattern";
 type Polaroid = {
   id: string;
   rotate: number;
+  src?: string;
+  alt?: string;
 };
 
 const PHOTOS: Polaroid[] = [
-  { id: "a", rotate: -8 },
-  { id: "b", rotate: 6 },
-  { id: "c", rotate: -4 },
+  {
+    id: "setup",
+    rotate: -8,
+    src: "/DSC05614.JPG",
+    alt: "Laptop and headphones on a desk during a hackathon build",
+  },
+  {
+    id: "merch",
+    rotate: 6,
+    src: "/DSC05636.JPG",
+    alt: "Pegasus Lumine hackathon event t-shirt",
+  },
+  {
+    id: "sih-2023",
+    rotate: -4,
+    src: "/DSC05946.JPG",
+    alt: "Smart India Hackathon 2023 team on stage receiving a certificate",
+  },
   { id: "d", rotate: 7 },
   { id: "e", rotate: -6 },
   { id: "f", rotate: 5 },
@@ -74,7 +92,20 @@ function PolaroidCard({
       }}
       className="relative aspect-[3/4] w-[clamp(6rem,11vw,9rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 dark:border-white/15 dark:bg-neutral-900"
     >
-      <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      {photo.src ? (
+        <div className="relative h-full w-full overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800">
+          <Image
+            src={photo.src}
+            alt={photo.alt ?? ""}
+            fill
+            sizes="(max-width: 640px) 25vw, 9rem"
+            className="object-cover"
+            draggable={false}
+          />
+        </div>
+      ) : (
+        <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      )}
     </motion.div>
   );
 }

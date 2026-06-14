@@ -344,3 +344,15 @@ html[data-theme-anim="1"]::view-transition-new(root) {
   display: block;
   min-height: 1.55em;
 }
+
+@font-face {
+  font-family: "Pixelette";
+  src: url("/fonts/pixelette.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-pixelette {
+  font-family: "Pixelette", ui-monospace, monospace;
+}

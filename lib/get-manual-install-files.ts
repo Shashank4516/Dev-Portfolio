@@ -84,6 +84,59 @@ import "@/styles/text-invert.css";`,
       };
     }
 
+    case "tech-loop": {
+      const loop = readRepoFile(
+        "rbp-portfolio",
+        "components",
+        "projects",
+        "project-tech-loop.tsx"
+      );
+      const logos = readRepoFile("rbp-portfolio", "lib", "tech-logos.ts");
+
+      return {
+        intro:
+          "Copy both files below. TechItem is { name: string; logoUrl?: string } — inline the type or import from your project types module.",
+        files: [
+          { path: "lib/tech-logos.ts", code: logos },
+          {
+            path: "components/project-tech-loop.tsx",
+            code: loop,
+            note: "Update the TechItem import if you do not use lib/projects-types.",
+          },
+        ],
+      };
+    }
+
+    case "portrait-morph": {
+      const code = readRepoFile(
+        "rbp-portfolio",
+        "components",
+        "hero",
+        "portrait-morph.tsx"
+      );
+
+      return {
+        intro:
+          "Copy the component and provide two image URLs (same aspect ratio works best). Images must be CORS-accessible if served from another origin.",
+        files: [{ path: "components/portrait-morph.tsx", code }],
+      };
+    }
+
+    case "contact-button": {
+      const code = readRepoFile(
+        "rbp-portfolio",
+        "components",
+        "contact",
+        "contact-button.tsx"
+      );
+
+      return {
+        intro:
+          "Copy the file below. Pass email as a prop, or change the default import from siteConfig to your own constant.",
+        files: [{ path: "components/contact-button.tsx", code }],
+      };
+    }
+
     default:
       return null;
   }

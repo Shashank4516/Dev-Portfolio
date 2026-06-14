@@ -162,6 +162,212 @@ export function AboutSection() {
   );
 }`,
   },
+  {
+    id: "tech-loop",
+    slug: "tech-loop",
+    title: "Tech loop",
+    tagline: "Expandable tech stack pills",
+    description:
+      "Hover-reveal logo chips with svgl.app fallbacks — used on project detail pages.",
+    summary:
+      "A row of compact tech stack cards: each pill shows a logo by default and expands on hover to reveal the technology name. Logos resolve from custom URLs, local assets, or svgl.app slugs. Duplicate names are filtered and dark-mode inversion is handled for icons that need it.",
+    previewImage: "/components/tech-loop-preview.png",
+    previewImageAlt:
+      "Tech loop preview showing expandable React, Next.js, and TypeScript pills",
+    imageRatio: "16 / 6",
+    category: "UI",
+    meta: "Client · Next.js",
+    highlights: [
+      "Hover expands dashed-border pills with smooth grid animation",
+      "Automatic logo lookup via svgl.app with local overrides",
+      "Accepts tech names or full TechItem objects with custom logo URLs",
+      "Accessible list with project-scoped aria-label",
+    ],
+    npmPackage: null,
+    npmInstall: "npm install next",
+    dependencies: [{ name: "next", version: "^16.0.0", note: "Image component" }],
+    importPath: "@/components/projects/project-tech-loop",
+    copyPaths: [
+      "components/projects/project-tech-loop.tsx",
+      "lib/tech-logos.ts",
+    ],
+    usageCode: `"use client";
+
+import { ProjectTechLoop } from "@/components/projects/project-tech-loop";
+
+export function ProjectTech() {
+  return (
+    <ProjectTechLoop
+      projectTitle="My App"
+      techNames={["React", "Next.js", "TypeScript", "Tailwind CSS"]}
+    />
+  );
+}`,
+  },
+  {
+    id: "portrait-morph",
+    slug: "portrait-morph",
+    title: "Portrait morph",
+    tagline: "WebGL hover image transition",
+    description:
+      "Pointer-driven OGL shader morph between two portraits — edge ripple and magnetic direction.",
+    summary:
+      "A grayscale portrait container that morphs between two images on hover using a custom WebGL fragment shader. The transition origin follows the cursor entry point, ripple distortion runs along the wipe edge, and progress eases in and out with spring-like interpolation.",
+    previewImage: "/components/portrait-morph-preview.png",
+    previewImageAlt:
+      "Portrait morph preview showing a grayscale portrait with hover transition",
+    imageRatio: "1 / 1",
+    category: "Interaction",
+    meta: "Client · OGL",
+    highlights: [
+      "Custom GLSL wipe with fbm noise and edge ripple",
+      "Transition origin and direction follow pointer entry",
+      "ResizeObserver keeps canvas resolution in sync",
+      "Static fallback image while textures load",
+    ],
+    npmPackage: null,
+    npmInstall: "npm install ogl",
+    dependencies: [{ name: "ogl", version: "^1.0.11" }],
+    importPath: "@/components/hero/portrait-morph",
+    copyPaths: ["components/hero/portrait-morph.tsx"],
+    usageCode: `"use client";
+
+import { PortraitMorph } from "@/components/hero/portrait-morph";
+
+export function HeroPortrait() {
+  return (
+    <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-4xl">
+      <PortraitMorph
+        srcA="/portrait.png"
+        srcB="/portrait-hover.png"
+        alt="Portrait"
+      />
+    </div>
+  );
+}`,
+  },
+  {
+    id: "contact-button",
+    slug: "contact-button",
+    title: "Contact button",
+    tagline: "Hover-reveal copy email CTA",
+    description:
+      "Layout-animated button that expands on hover to show email and copies on click.",
+    summary:
+      "A primary CTA button that swaps between a compact “Contact” label and the full email address on hover or focus. Click copies the address to the clipboard with a check icon confirmation. Built with Motion layout animations and a clipboard fallback for older browsers.",
+    previewImage: "/components/contact-button-preview.png",
+    previewImageAlt:
+      "Contact button preview showing hover state with email and copy icon",
+    imageRatio: "16 / 6",
+    category: "UI",
+    meta: "Client · Motion",
+    highlights: [
+      "Layout animation between compact and expanded states",
+      "Copy-to-clipboard with success feedback icon",
+      "Focus-visible expand matches hover behavior",
+      "Configurable email via prop",
+    ],
+    npmPackage: null,
+    npmInstall: "npm install motion lucide-react",
+    dependencies: [
+      { name: "motion", version: "^12.0.0" },
+      { name: "lucide-react", version: "^0.562.0", note: "Mail, Copy, Check icons" },
+    ],
+    importPath: "@/components/contact/contact-button",
+    copyPaths: ["components/contact/contact-button.tsx"],
+    usageCode: `"use client";
+
+import { ContactButton } from "@/components/contact/contact-button";
+
+export function HeroCtas() {
+  return <ContactButton email="you@example.com" />;
+}`,
+  },
+  {
+    id: "letter-swap",
+    slug: "letter-swap",
+    title: "Letter swap",
+    tagline: "3D hover letter flip",
+    description:
+      "Staggered rotateX flip per character — smooth hover swap with reverse stagger on leave.",
+    summary:
+      "A text hover effect that splits copy into individual characters and flips each one in 3D on pointer enter. Letters animate in with a left-to-right stagger and unwind in reverse on mouse leave. Supports alternate swap text, per-face styling, keyboard toggle, and prefers-reduced-motion.",
+    previewImage: "/components/letter-swap-preview.png",
+    previewImageAlt:
+      "Letter swap preview showing 3D flipped text on hover",
+    imageRatio: "16 / 6",
+    category: "Animation",
+    meta: "Client · Motion",
+    highlights: [
+      "Per-character rotateX flip with perspective",
+      "Staggered in/out with reverse delay on leave",
+      "Optional swapText for alternate back-face copy",
+      "Keyboard focus and reduced-motion safe",
+    ],
+    npmPackage: null,
+    npmInstall: "npm install motion",
+    dependencies: [{ name: "motion", version: "^12.0.0" }],
+    importPath: "@/components/ui/letter-swap",
+    copyPaths: ["components/ui/letter-swap.tsx"],
+    usageCode: `"use client";
+
+import { LetterSwap } from "@/components/ui/letter-swap";
+
+export function AboutHeading() {
+  return (
+    <h1 className="font-serif text-3xl">
+      Hello! I&apos;m{" "}
+      <LetterSwap
+        text="Shashank"
+        swapText="Shashank"
+        className="border-b border-foreground/30 pb-0.5"
+        backClassName="italic text-foreground/85"
+      />
+      .
+    </h1>
+  );
+}`,
+  },
+  {
+    id: "infinity-card-swap",
+    slug: "infinity-card-swap",
+    title: "Infinity card swap",
+    tagline: "Interactive card stack",
+    description:
+      "GSAP-powered card stack that swaps on click, tap, or keyboard interaction.",
+    summary:
+      "An interaction-driven card swap animation based on the provided Figma node. Four rounded image cards sit in a compact perspective stack with a progressive layer blur; when users click, tap, or press Enter, the front card fades out briefly while the rear cards advance. Built with GSAP and scoped cleanup via @gsap/react.",
+    previewImage: "/components/infinity-card-swap-preview.png",
+    previewImageAlt:
+      "Infinity card swap preview showing four rounded image cards stacked in motion",
+    imageRatio: "16 / 10",
+    category: "Animation",
+    meta: "Client · GSAP",
+    highlights: [
+      "Matches the Figma card proportions, radius, border, and layered blur",
+      "Swaps on click, tap, and keyboard interaction",
+      "Click interaction automatically advances the card order",
+      "Respects prefers-reduced-motion",
+    ],
+    npmPackage: null,
+    npmInstall: "npm install gsap @gsap/react",
+    dependencies: [
+      { name: "gsap", version: "^3.15.0" },
+      { name: "@gsap/react", version: "^2.1.2", note: "useGSAP hook" },
+    ],
+    importPath: "@/components/components/infinity-card-swap",
+    copyPaths: [
+      "components/components/infinity-card-swap.tsx",
+      "public/components/infinity-card-swap/",
+    ],
+    usageCode: `"use client";
+
+import { InfinityCardSwap } from "@/components/components/infinity-card-swap";
+
+export function HeroCardLoop() {
+  return <InfinityCardSwap />;
+}`,
+  },
 ] as const;
 
 export function getAllComponentSlugs(): string[] {

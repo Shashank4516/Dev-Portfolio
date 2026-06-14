@@ -199,14 +199,42 @@ export function Stack({
       const runner = Runner.create();
       Runner.run(runner, engine);
 
+      let tabVisible = true;
+      let onScreen = true;
+
+      const syncRunner = (): void => {
+        if (tabVisible && onScreen) {
+          Runner.run(runner, engine);
+        } else {
+          Runner.stop(runner);
+        }
+      };
+
+      const onVisibility = (): void => {
+        tabVisible = document.visibilityState === "visible";
+        syncRunner();
+      };
+      document.addEventListener("visibilitychange", onVisibility);
+
+      const visibilityIo = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) onScreen = e.isIntersecting;
+          syncRunner();
+        },
+        { rootMargin: "100px" }
+      );
+      visibilityIo.observe(container);
+
       let raf = 0;
       const tick = (): void => {
-        for (let i = 0; i < states.length; i++) {
-          const s = states[i];
-          const el = chipRefs.current[i];
-          if (!s || !el) continue;
-          const { x, y } = s.body.position;
-          el.style.transform = `translate3d(${x - s.width / 2}px, ${y - s.height / 2}px, 0) rotate(${s.body.angle}rad)`;
+        if (tabVisible && onScreen) {
+          for (let i = 0; i < states.length; i++) {
+            const s = states[i];
+            const el = chipRefs.current[i];
+            if (!s || !el) continue;
+            const { x, y } = s.body.position;
+            el.style.transform = `translate3d(${x - s.width / 2}px, ${y - s.height / 2}px, 0) rotate(${s.body.angle}rad)`;
+          }
         }
         raf = requestAnimationFrame(tick);
       };
@@ -236,6 +264,8 @@ export function Stack({
 
       cleanup = () => {
         cancelAnimationFrame(raf);
+        document.removeEventListener("visibilitychange", onVisibility);
+        visibilityIo.disconnect();
         ro.disconnect();
         Runner.stop(runner);
         World.clear(world, false);

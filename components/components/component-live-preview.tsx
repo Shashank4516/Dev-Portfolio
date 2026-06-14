@@ -55,6 +55,54 @@ const TextInvert = dynamic(
   }
 );
 
+const ProjectTechLoop = dynamic(
+  () =>
+    import("@/components/projects/project-tech-loop").then((mod) => ({
+      default: mod.ProjectTechLoop,
+    })),
+  { ssr: false }
+);
+
+const PortraitMorph = dynamic(
+  () =>
+    import("@/components/hero/portrait-morph").then((mod) => ({
+      default: mod.PortraitMorph,
+    })),
+  { ssr: false }
+);
+
+const ContactButton = dynamic(
+  () =>
+    import("@/components/contact/contact-button").then((mod) => ({
+      default: mod.ContactButton,
+    })),
+  { ssr: false }
+);
+
+const LetterSwap = dynamic(
+  () =>
+    import("@/components/ui/letter-swap").then((mod) => ({
+      default: mod.LetterSwap,
+    })),
+  { ssr: false }
+);
+
+const InfinityCardSwap = dynamic(
+  () =>
+    import("@/components/components/infinity-card-swap").then((mod) => ({
+      default: mod.InfinityCardSwap,
+    })),
+  { ssr: false }
+);
+
+const DEMO_TECH_NAMES = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Figma",
+] as const;
+
 type ComponentLivePreviewProps = {
   slug: string;
   /** Card embed: hide duplicate headings, keep physics area interactive */
@@ -108,7 +156,7 @@ function renderPreview(slug: string, embed: boolean): ReactNode {
   switch (slug) {
     case "customer-stats":
       return (
-        <div className="!grid h-full w-full place-items-center">
+        <div className="grid! h-full w-full place-items-center">
           <CustomerStats />
         </div>
       );
@@ -122,6 +170,48 @@ function renderPreview(slug: string, embed: boolean): ReactNode {
       return (
         <div className="h-full w-full">
           <TextInvert showHeading={!embed} embed size="embed" />
+        </div>
+      );
+    case "tech-loop":
+      return (
+        <div className="grid h-full w-full place-items-center px-4">
+          <ProjectTechLoop techNames={[...DEMO_TECH_NAMES]} />
+        </div>
+      );
+    case "portrait-morph":
+      return (
+        <div className="grid h-full w-full place-items-center p-4">
+          <div className="aspect-square h-full max-h-full w-auto max-w-full overflow-hidden rounded-2xl border border-foreground/8">
+            <PortraitMorph
+              srcA="/portrait.png"
+              srcB="/portrait-hover.png"
+              alt="Portrait morph demo"
+            />
+          </div>
+        </div>
+      );
+    case "contact-button":
+      return (
+        <div className="grid h-full w-full place-items-center">
+          <ContactButton email="hello@example.com" />
+        </div>
+      );
+    case "letter-swap":
+      return (
+        <div className="grid h-full w-full place-items-center px-6">
+          <LetterSwap
+            text="Hover me"
+            swapText="Hove me"
+            className="font-serif text-[2.25rem] font-medium tracking-tight text-foreground sm:text-[2.75rem]"
+            frontClassName="text-foreground"
+            backClassName="text-foreground/75"
+          />
+        </div>
+      );
+    case "infinity-card-swap":
+      return (
+        <div className="grid h-full w-full place-items-center px-6">
+          <InfinityCardSwap />
         </div>
       );
     default:

@@ -203,26 +203,48 @@ export function PortraitMorph({
     let last = performance.now();
     let time = 0;
     let running = true;
+    let tabVisible = true;
+    let onScreen = true;
+
+    const onVisibility = (): void => {
+      tabVisible = document.visibilityState === "visible";
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const visibilityIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) onScreen = e.isIntersecting;
+      },
+      { rootMargin: "100px" }
+    );
+    visibilityIo.observe(container);
 
     const tick = () => {
       if (!running) return;
       const now = performance.now();
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      time += dt;
+      const active = tabVisible && onScreen;
 
-      const target = hoverRef.current ? 1 : 0;
-      const stiffness = hoverRef.current ? 2.4 : 2.0;
-      const k = 1 - Math.exp(-stiffness * dt);
-      progressRef.current += (target - progressRef.current) * k;
+      if (active) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        time += dt;
 
-      program.uniforms.uTime.value = time;
-      program.uniforms.uProgress.value = progressRef.current;
-      program.uniforms.uOrigin.value = originRef.current;
-      program.uniforms.uDirection.value = directionRef.current;
-      program.uniforms.uImageSize.value = imageSize;
+        const target = hoverRef.current ? 1 : 0;
+        const stiffness = hoverRef.current ? 2.4 : 2.0;
+        const k = 1 - Math.exp(-stiffness * dt);
+        progressRef.current += (target - progressRef.current) * k;
 
-      renderer.render({ scene });
+        program.uniforms.uTime.value = time;
+        program.uniforms.uProgress.value = progressRef.current;
+        program.uniforms.uOrigin.value = originRef.current;
+        program.uniforms.uDirection.value = directionRef.current;
+        program.uniforms.uImageSize.value = imageSize;
+
+        renderer.render({ scene });
+      } else {
+        last = now;
+      }
+
       raf = requestAnimationFrame(tick);
     };
 
@@ -291,6 +313,8 @@ export function PortraitMorph({
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
+      visibilityIo.disconnect();
       ro.disconnect();
       container.removeEventListener("pointerenter", onPointerEnter);
       container.removeEventListener("pointerleave", onPointerLeave);

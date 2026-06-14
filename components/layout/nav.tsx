@@ -16,6 +16,7 @@ import {
 
 type NavItem = {
   label: string;
+  shortLabel?: string;
   href: string;
 };
 
@@ -23,7 +24,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
-  { label: "Components", href: "/components" },
+  { label: "Components", shortLabel: "UI", href: "/components" },
 ];
 
 function useIsMounted(): boolean {
@@ -156,9 +157,9 @@ export function Nav(): ReactNode {
   return (
     <nav
       aria-label="Primary"
-      className="fixed left-1/2 top-6 z-50 -translate-x-1/2"
+      className="fixed left-1/2 top-6 z-50 -translate-x-1/2 max-w-[calc(100vw-2rem)]"
     >
-      <div className="flex items-center gap-1 rounded-full bg-background p-1.5 shadow-sm border border-foreground/8">
+      <div className="flex items-center gap-1 rounded-full bg-background p-1.5 shadow-sm border border-foreground/8 overflow-hidden">
         <ul ref={listRef} className="relative flex items-center gap-1">
           {pillRect && (
             <motion.span
@@ -187,7 +188,7 @@ export function Nav(): ReactNode {
                 <Link
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300"
+                  className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-300 sm:px-4"
                 >
                   <span
                     className={
@@ -196,7 +197,14 @@ export function Nav(): ReactNode {
                         : "relative z-10 text-foreground/60 hover:text-foreground"
                     }
                   >
-                    {item.label}
+                    {item.shortLabel ? (
+                      <>
+                        <span className="sm:hidden">{item.shortLabel}</span>
+                        <span className="hidden sm:inline">{item.label}</span>
+                      </>
+                    ) : (
+                      item.label
+                    )}
                   </span>
                 </Link>
               </li>

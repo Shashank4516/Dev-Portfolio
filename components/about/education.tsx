@@ -7,26 +7,21 @@ type Entry = {
   period: string;
   slug?: string;
   brand?: string;
+  logoSrc?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
-    period: "2013 – 2017",
-    brand: "#E63946",
+    school: "Lovely Professional University",
+    degree: "MCA",
+    period: "2025 – Present",
+    logoSrc: "/LPU.jpg",
   },
   {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
-    period: "2018",
-    brand: "#8C1515",
-  },
-  {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
-    period: "2022",
-    brand: "#0AE448",
+    school: "Parul University",
+    degree: "BCA",
+    period: "2022 – 2025",
+    logoSrc: "/Parul-University-Logo.png",
   },
 ];
 
@@ -48,6 +43,7 @@ export function Education(): ReactNode {
             >
               <EntryLogo
                 label={entry.school}
+                {...(entry.logoSrc ? { logoSrc: entry.logoSrc } : {})}
                 {...(entry.slug ? { slug: entry.slug } : {})}
                 {...(entry.brand ? { brand: entry.brand } : {})}
               />

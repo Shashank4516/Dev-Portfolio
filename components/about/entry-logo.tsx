@@ -4,15 +4,21 @@ type EntryLogoProps = {
   label: string;
   slug?: string;
   brand?: string;
+  logoSrc?: string;
 };
 
-export function EntryLogo({ label, slug, brand }: EntryLogoProps): ReactNode {
+export function EntryLogo({
+  label,
+  slug,
+  brand,
+  logoSrc,
+}: EntryLogoProps): ReactNode {
   const initials = label.charAt(0);
-  const useBrandFill = !slug && brand;
+  const useBrandFill = !slug && !logoSrc && brand;
 
   return (
     <div
-      className="ring-foreground/8 shrink-0 flex items-center justify-center bg-white ring-1 dark:ring-white/10"
+      className="ring-foreground/8 shrink-0 flex items-center justify-center overflow-hidden bg-white ring-1 dark:ring-white/10"
       aria-hidden="true"
       style={{
         width: 48,
@@ -23,7 +29,16 @@ export function EntryLogo({ label, slug, brand }: EntryLogoProps): ReactNode {
         ...(useBrandFill ? { backgroundColor: brand } : {}),
       }}
     >
-      {slug ? (
+      {logoSrc ? (
+        <img
+          src={logoSrc}
+          alt=""
+          width={48}
+          height={48}
+          className="h-full w-full object-contain p-1"
+          draggable={false}
+        />
+      ) : slug ? (
         <img
           src={`https://cdn.simpleicons.org/${slug}`}
           alt=""
