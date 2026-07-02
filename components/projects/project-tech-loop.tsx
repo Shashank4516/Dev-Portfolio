@@ -23,6 +23,7 @@ function TechIcon({ item, src }: { item: TechItem; src: string | null }): ReactN
   const isSvg =
     src?.endsWith(".svg") ||
     src?.includes("svgl.app") ||
+    src?.includes("simpleicons.org") ||
     src?.startsWith("data:image/svg");
   const imageClass = [
     "h-[22px] w-auto max-w-full object-contain",
