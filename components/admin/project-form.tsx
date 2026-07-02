@@ -154,8 +154,14 @@ export function ProjectForm({
     const res = await fetch("/api/admin/upload", { method: "POST", body });
     setUploadingIndex(null);
     if (!res.ok) {
-      const data = (await res.json()) as { error?: string };
-      window.alert(data.error ?? "Upload failed");
+      let message = "Upload failed";
+      try {
+        const data = (await res.json()) as { error?: string };
+        message = data.error ?? message;
+      } catch {
+        // Server may return an empty body on hard failures.
+      }
+      window.alert(message);
       return;
     }
     const { url } = (await res.json()) as { url: string };
