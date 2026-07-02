@@ -1,28 +1,10 @@
+import { CLI_PACKAGE } from "@/lib/cli-install-commands";
+
 export type ComponentDependency = {
   name: string;
   version: string;
   note?: string;
 };
-
-const CLI_PACKAGE = "@shashank-portfolio/cli";
-const CLI_BIN = "shashank-ui";
-
-/** Single-line npx command shown on cards and detail headers. */
-export function npxInstallCommand(slug: string): string {
-  return `npx ${CLI_PACKAGE} add ${slug} --framework next`;
-}
-
-function cliInstallCommand(slug: string): string {
-  return `# Default — TypeScript + Tailwind (Next.js)
-${npxInstallCommand(slug)}
-
-# Vite + JavaScript + plain CSS (no TypeScript or Tailwind required)
-npx ${CLI_PACKAGE} add ${slug} --framework vite --lang js --styling css
-
-# Or install the CLI globally
-npm i -g ${CLI_PACKAGE}
-${CLI_BIN} add ${slug} --framework vite --lang js --styling css`;
-}
 
 export type ComponentRecord = {
   id: string;
@@ -41,8 +23,6 @@ export type ComponentRecord = {
   npmPackage: string | null;
   /** Peer dependency install command */
   npmInstall: string;
-  /** Optional CLI add command (when npmPackage is set) */
-  cliInstall?: string;
   dependencies: ComponentDependency[];
   usageCode: string;
   importPath: string;
@@ -73,7 +53,6 @@ export const COMPONENTS: readonly ComponentRecord[] = [
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install gsap @gsap/react",
-    cliInstall: cliInstallCommand("customer-stats"),
     dependencies: [
       { name: "gsap", version: "^3.15.0" },
       { name: "@gsap/react", version: "^2.1.2", note: "useGSAP hook" },
@@ -113,7 +92,6 @@ export function HeroBadges() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install matter-js",
-    cliInstall: cliInstallCommand("stack"),
     dependencies: [
       { name: "matter-js", version: "^0.20.0" },
       { name: "lucide-react", version: "^0.562.0", note: "reset icon" },
@@ -153,7 +131,6 @@ export default function AboutSection() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install gsap @gsap/react",
-    cliInstall: cliInstallCommand("text-invert"),
     dependencies: [
       { name: "gsap", version: "^3.13.0" },
       { name: "@gsap/react", version: "^2.1.0", note: "useTextInvert hook" },
@@ -204,7 +181,6 @@ export function AboutSection() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install next",
-    cliInstall: cliInstallCommand("tech-loop"),
     dependencies: [{ name: "next", version: "^16.0.0", note: "Image component" }],
     importPath: "@/components/projects/project-tech-loop",
     copyPaths: [
@@ -246,7 +222,6 @@ export function ProjectTech() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install ogl",
-    cliInstall: cliInstallCommand("portrait-morph"),
     dependencies: [{ name: "ogl", version: "^1.0.11" }],
     importPath: "@/components/hero/portrait-morph",
     copyPaths: ["packages/cli/registry/portrait-morph/"],
@@ -289,7 +264,6 @@ export function HeroPortrait() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install motion lucide-react",
-    cliInstall: cliInstallCommand("contact-button"),
     dependencies: [
       { name: "motion", version: "^12.0.0" },
       { name: "lucide-react", version: "^0.562.0", note: "Mail, Copy, Check icons" },
@@ -327,7 +301,6 @@ export function HeroCtas() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install motion",
-    cliInstall: cliInstallCommand("letter-swap"),
     dependencies: [{ name: "motion", version: "^12.0.0" }],
     importPath: "@/components/ui/letter-swap",
     copyPaths: ["packages/cli/registry/letter-swap/"],
@@ -373,7 +346,6 @@ export function AboutHeading() {
     ],
     npmPackage: CLI_PACKAGE,
     npmInstall: "npm install gsap @gsap/react",
-    cliInstall: cliInstallCommand("infinity-card-swap"),
     dependencies: [
       { name: "gsap", version: "^3.15.0" },
       { name: "@gsap/react", version: "^2.1.2", note: "useGSAP hook" },
