@@ -36,6 +36,12 @@ export function payloadToProjectInput(data: ProjectPayload): ProjectInput {
     caseStudies: data.caseStudies,
     published: data.published,
     sortOrder: data.sortOrder,
-    ...(data.liveUrl?.trim() ? { liveUrl: data.liveUrl.trim() } : {}),
+    status: data.status,
+    ...(data.status !== "design-only" && data.liveUrl?.trim()
+      ? { liveUrl: data.liveUrl.trim() }
+      : {}),
+    ...(data.status === "design-only" && data.designUrl?.trim()
+      ? { designUrl: data.designUrl.trim() }
+      : {}),
   };
 }

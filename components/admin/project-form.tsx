@@ -16,6 +16,8 @@ import {
   PROJECT_BANNER_ASPECT_RATIO,
   PROJECT_CARD_ASPECT_RATIO,
   PROJECT_ICON_KEYS,
+  PROJECT_STATUS_LABELS,
+  PROJECT_STATUSES,
   slugifyTitle,
   type CaseStudy,
   type ProjectImage,
@@ -53,6 +55,7 @@ function defaultForm(): ProjectPayload {
     year: new Date().getFullYear().toString(),
     timeline: "",
     liveUrl: "",
+    designUrl: "",
     imageRatio: PROJECT_CARD_ASPECT_RATIO,
     images: [{ src: "", alt: "", ...DEFAULT_IMAGE_CROP }],
     techStack: [{ name: "" }],
@@ -60,6 +63,7 @@ function defaultForm(): ProjectPayload {
     caseStudies: [emptyCaseStudy()],
     published: false,
     sortOrder: 0,
+    status: "live",
   };
 }
 
@@ -77,6 +81,7 @@ function recordToPayload(project: ProjectRecord): ProjectPayload {
     year: project.year,
     timeline: project.timeline,
     liveUrl: project.liveUrl ?? "",
+    designUrl: project.designUrl ?? "",
     imageRatio: PROJECT_CARD_ASPECT_RATIO,
     images:
       project.images.length > 0
@@ -91,6 +96,7 @@ function recordToPayload(project: ProjectRecord): ProjectPayload {
         : [emptyCaseStudy()],
     published: project.published ?? false,
     sortOrder: project.sortOrder ?? 0,
+    status: project.status ?? "live",
   };
 }
 
@@ -175,6 +181,8 @@ export function ProjectForm({
     const payload: ProjectPayload = {
       ...form,
       imageRatio: PROJECT_CARD_ASPECT_RATIO,
+      liveUrl: form.status === "design-only" ? "" : form.liveUrl,
+      designUrl: form.status === "design-only" ? form.designUrl : "",
       highlights: form.highlights.filter((h) => h.trim()),
       techStack: form.techStack.filter((t) => t.name.trim()),
       images: form.images.filter((img) => img.src.trim()),
@@ -306,15 +314,27 @@ export function ProjectForm({
               className={adminInputClassName}
             />
           </AdminField>
-          <AdminField label="Live project URL" className="sm:col-span-2">
-            <input
-              type="url"
-              value={form.liveUrl}
-              onChange={(e) => update("liveUrl", e.target.value)}
-              placeholder="https://"
-              className={adminInputClassName}
-            />
-          </AdminField>
+          {form.status === "design-only" ? (
+            <AdminField label="Design file URL" className="sm:col-span-2">
+              <input
+                type="url"
+                value={form.designUrl}
+                onChange={(e) => update("designUrl", e.target.value)}
+                placeholder="https://figma.com/..."
+                className={adminInputClassName}
+              />
+            </AdminField>
+          ) : (
+            <AdminField label="Live project URL" className="sm:col-span-2">
+              <input
+                type="url"
+                value={form.liveUrl}
+                onChange={(e) => update("liveUrl", e.target.value)}
+                placeholder="https://"
+                className={adminInputClassName}
+              />
+            </AdminField>
+          )}
         </div>
       </AdminCard>
 
@@ -634,8 +654,31 @@ export function ProjectForm({
       </AdminCard>
 
       <AdminCard title="Publishing">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
-          <label className="flex cursor-pointer items-center gap-3">
+        <div className="flex flex-col gap-5">
+          <AdminField label="Status" className="sm:max-w-xs">
+            <select
+              value={form.status}
+              onChange={(e) => {
+                const status = e.target.value as ProjectPayload["status"];
+                setForm((prev) => ({
+                  ...prev,
+                  status,
+                  liveUrl: status === "design-only" ? "" : prev.liveUrl,
+                  designUrl: status === "design-only" ? prev.designUrl : "",
+                }));
+              }}
+              className={adminInputClassName}
+            >
+              {PROJECT_STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {PROJECT_STATUS_LABELS[status]}
+                </option>
+              ))}
+            </select>
+          </AdminField>
+
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+            <label className="flex cursor-pointer items-center gap-3">
             <input
               type="checkbox"
               checked={form.published}
@@ -655,6 +698,7 @@ export function ProjectForm({
               className={adminInputClassName}
             />
           </AdminField>
+          </div>
         </div>
       </AdminCard>
 

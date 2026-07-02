@@ -201,7 +201,7 @@ function renderPreview(slug: string, embed: boolean): ReactNode {
         <div className="grid h-full w-full place-items-center px-6">
           <LetterSwap
             text="Hover me"
-            swapText="Hove me"
+            swapText="Hello!"
             className="font-serif text-[2.25rem] font-medium tracking-tight text-foreground sm:text-[2.75rem]"
             frontClassName="text-foreground"
             backClassName="text-foreground/75"

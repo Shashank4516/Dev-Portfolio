@@ -22,6 +22,8 @@ model Project {
   year        String
   timeline    String
   liveUrl     String?
+  designUrl   String?
+  status      String   @default("live")
   imageRatio  Float    @default(1.6)
   published   Boolean  @default(false)
   sortOrder   Int      @default(0)

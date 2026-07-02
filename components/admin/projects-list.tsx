@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 
 import { AdminCard } from "@/components/admin/admin-card";
 import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
+import { ProjectStatusIndicator } from "@/components/projects/project-status-indicator";
 import { PROJECT_CARD_ASPECT_RATIO } from "@/lib/projects-types";
 import { getPrimaryProjectImage } from "@/lib/projects-types";
 import type { ProjectRecord } from "@/lib/projects-types";
@@ -79,6 +80,7 @@ export function ProjectsList({ projects }: ProjectsListProps): ReactNode {
                         Draft
                       </span>
                     )}
+                    <ProjectStatusIndicator status={project.status ?? "live"} />
                   </div>
                   <p className="mt-1 truncate text-sm text-foreground/55">
                     /projects/{project.slug}

@@ -31,6 +31,7 @@ export const PROJECTS: ProjectRecord[] = [
     year: "2024",
     timeline: "12 weeks",
     liveUrl: "https://example.com",
+    status: "live",
     imageRatio: 752 / 497,
     images: [
       {
@@ -103,6 +104,8 @@ export const PROJECTS: ProjectRecord[] = [
     year: "2025",
     timeline: "2 weeks",
     liveUrl: "https://example.com",
+    designUrl: "https://www.figma.com/design/example",
+    status: "design-only",
     imageRatio: 1024 / 768,
     images: [
       {
@@ -173,6 +176,7 @@ export const PROJECTS: ProjectRecord[] = [
     year: "2024",
     timeline: "10 weeks",
     liveUrl: "https://example.com",
+    status: "coming-soon",
     imageRatio: 1024 / 768,
     images: [
       {
@@ -233,6 +237,7 @@ export const PROJECTS: ProjectRecord[] = [
     year: "2023",
     timeline: "16 weeks",
     liveUrl: "https://example.com",
+    status: "live",
     imageRatio: 1024 / 768,
     images: [
       {
@@ -304,6 +309,7 @@ export const PROJECTS: ProjectRecord[] = [
     year: "2024",
     timeline: "14 weeks",
     liveUrl: "https://example.com",
+    status: "building",
     imageRatio: 1024 / 768,
     images: [
       {
@@ -364,6 +370,7 @@ export const PROJECTS: ProjectRecord[] = [
     year: "2025",
     timeline: "6 weeks",
     liveUrl: "https://example.com",
+    status: "coming-soon",
     imageRatio: 1024 / 768,
     images: [
       {

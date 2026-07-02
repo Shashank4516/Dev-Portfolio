@@ -43,6 +43,7 @@ async function main(): Promise<void> {
         imageRatio: PROJECT_CARD_ASPECT_RATIO,
         published: true,
         sortOrder: index,
+        status: project.status ?? "live",
         images: {
           create: project.images.map((img, i) => ({
             src: img.src,

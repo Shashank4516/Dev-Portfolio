@@ -7,6 +7,7 @@ import type {
   CaseStudy,
   ProjectIconKey,
   ProjectRecord,
+  ProjectStatus,
 } from "@/lib/projects-types";
 import { PROJECT_ICON_KEYS } from "@/lib/projects-types";
 
@@ -27,6 +28,17 @@ function parseIcon(icon: string): ProjectIconKey {
     : "sparkles";
 }
 
+function parseStatus(status: string): ProjectStatus {
+  if (
+    status === "building" ||
+    status === "coming-soon" ||
+    status === "design-only"
+  ) {
+    return status;
+  }
+  return "live";
+}
+
 function mapRow(row: ProjectWithRelations): ProjectRecord {
   return {
     id: row.id,
@@ -42,6 +54,8 @@ function mapRow(row: ProjectWithRelations): ProjectRecord {
     year: row.year,
     timeline: row.timeline,
     ...(row.liveUrl ? { liveUrl: row.liveUrl } : {}),
+    ...(row.designUrl ? { designUrl: row.designUrl } : {}),
+    status: parseStatus(row.status),
     imageRatio: row.imageRatio,
     images: row.images.map((img) => ({
       src: img.src,
@@ -84,6 +98,8 @@ function nestedCreateData(data: ProjectInput): Prisma.ProjectCreateInput {
     year: data.year,
     timeline: data.timeline,
     liveUrl: data.liveUrl ?? null,
+    designUrl: data.designUrl ?? null,
+    status: data.status,
     imageRatio: data.imageRatio,
     published: data.published,
     sortOrder: data.sortOrder,
@@ -138,6 +154,8 @@ function nestedUpdateData(data: ProjectInput): Prisma.ProjectUpdateInput {
     year: data.year,
     timeline: data.timeline,
     liveUrl: data.liveUrl ?? null,
+    designUrl: data.designUrl ?? null,
+    status: data.status,
     imageRatio: data.imageRatio,
     published: data.published,
     sortOrder: data.sortOrder,
@@ -265,9 +283,11 @@ export async function listProjectsForAdmin(): Promise<ProjectRecord[]> {
 
 export type ProjectInput = Omit<
   ProjectRecord,
-  "id" | "liveUrl" | "published" | "sortOrder"
+  "id" | "liveUrl" | "designUrl" | "status" | "published" | "sortOrder"
 > & {
   liveUrl?: string;
+  designUrl?: string;
+  status: ProjectStatus;
   published: boolean;
   sortOrder: number;
 };

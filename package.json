@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "dev:turbo": "next dev --turbopack",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs",
     "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs --fix",
@@ -39,6 +39,8 @@
     "postprocessing": "^6.39.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "react-github-calendar": "^5.0.6",
+    "react-tooltip": "^6.0.7",
     "server-only": "^0.0.1",
     "shiki": "^4.1.0",
     "three": "^0.184.0",

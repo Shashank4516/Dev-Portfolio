@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { PROJECT_ICON_KEYS } from "@/lib/projects-types";
+import { PROJECT_ICON_KEYS, PROJECT_STATUSES } from "@/lib/projects-types";
 
 const projectImageSchema = z.object({
   src: z.string().url().or(z.string().startsWith("/")),
@@ -46,6 +46,13 @@ export const projectPayloadSchema = z.object({
   year: z.string().min(1).max(10),
   timeline: z.string().min(1).max(40),
   liveUrl: z.string().url().optional().or(z.literal("")),
+  designUrl: z.string().url().optional().or(z.literal("")),
+  status: z.enum(
+    PROJECT_STATUSES as unknown as [
+      (typeof PROJECT_STATUSES)[number],
+      ...(typeof PROJECT_STATUSES)[number][],
+    ]
+  ),
   imageRatio: z.number().positive().max(4),
   images: z.array(projectImageSchema).min(1),
   techStack: z.array(techItemSchema),

@@ -7,6 +7,12 @@ export type ProjectIconKey =
   | "bot"
   | "figma";
 
+export type ProjectStatus =
+  | "live"
+  | "building"
+  | "coming-soon"
+  | "design-only";
+
 export type TechItem = {
   name: string;
   logoUrl?: string;
@@ -51,6 +57,8 @@ export type ProjectRecord = {
   highlights: string[];
   caseStudies: CaseStudy[];
   liveUrl?: string;
+  designUrl?: string;
+  status?: ProjectStatus;
   published?: boolean;
   sortOrder?: number;
 };
@@ -76,6 +84,20 @@ export const PROJECT_ICON_KEYS: ProjectIconKey[] = [
   "bot",
   "figma",
 ];
+
+export const PROJECT_STATUSES: ProjectStatus[] = [
+  "live",
+  "building",
+  "coming-soon",
+  "design-only",
+];
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  live: "Live",
+  building: "Building",
+  "coming-soon": "Coming soon",
+  "design-only": "Design only",
+};
 
 export function getPrimaryProjectImage(
   project: ProjectRecord

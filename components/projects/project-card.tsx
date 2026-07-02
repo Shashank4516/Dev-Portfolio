@@ -7,6 +7,7 @@ import type { ProjectRecord } from "@/lib/projects-types";
 import { PROJECT_CARD_ASPECT_RATIO } from "@/lib/projects-types";
 
 import { ProjectCardGallery } from "./project-card-gallery";
+import { ProjectStatusIndicator } from "./project-status-indicator";
 
 type ProjectCardProps = {
   project: ProjectRecord;
@@ -20,17 +21,20 @@ export function ProjectCard({ project, index }: ProjectCardProps): ReactNode {
       className="mb-6 break-inside-avoid md:mb-7"
     >
       <article className="project-card flex flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-        <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-            <ProjectIcon
-              icon={project.icon}
-              className="h-3.5 w-3.5 text-foreground"
-              aria-hidden
-            />
-          </span>
-          <span className="text-sm font-medium tracking-tight text-foreground">
-            {project.iconLabel}
-          </span>
+        <header className="flex items-center justify-between gap-2.5 px-1 pt-2">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
+              <ProjectIcon
+                icon={project.icon}
+                className="h-3.5 w-3.5 text-foreground"
+                aria-hidden
+              />
+            </span>
+            <span className="truncate text-sm font-medium tracking-tight text-foreground">
+              {project.iconLabel}
+            </span>
+          </div>
+          <ProjectStatusIndicator status={project.status ?? "live"} />
         </header>
 
         <ProjectCardGallery

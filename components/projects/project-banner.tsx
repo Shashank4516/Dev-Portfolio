@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 const ARROW_EASE = [0.22, 1, 0.36, 1] as const;
 
 import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
+import { ProjectStatusIndicator } from "@/components/projects/project-status-indicator";
 import { ShaderFlow } from "@/components/shaders/shader-flow";
 import { PROJECT_BANNER_ASPECT_RATIO } from "@/lib/projects-types";
 import { DottedPattern } from "@/components/ui/dotted-pattern";
@@ -86,24 +87,28 @@ export function ProjectBanner({ project }: ProjectBannerProps): ReactNode {
             </div>
 
             <div className="relative z-10 grid gap-6 border-t border-foreground/8 bg-background p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-end md:gap-8">
-              {project.liveUrl ? (
+              {project.liveUrl || project.designUrl ? (
                 <div className="absolute top-6 right-6 z-10 sm:top-8 sm:right-8">
-                  <GoLiveButton url={project.liveUrl} />
+                  <GoLiveButton
+                    url={(project.liveUrl ?? project.designUrl)!}
+                  />
                 </div>
               ) : null}
 
               <div className="flex min-w-0 flex-col gap-4 pr-0 sm:pr-28 md:pr-36">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-background">
-                    <ProjectIcon
-                      icon={project.icon}
-                      className="h-4 w-4 text-foreground"
-                      aria-hidden
-                    />
-                  </span>
-                  <span className="text-sm font-medium tracking-tight text-foreground/70">
-                    {project.iconLabel}
-                  </span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-background">
+                      <ProjectIcon
+                        icon={project.icon}
+                        className="h-4 w-4 text-foreground"
+                        aria-hidden
+                      />
+                    </span>
+                    <span className="text-sm font-medium tracking-tight text-foreground/70">
+                      {project.iconLabel}
+                    </span>
+                  </div>
                 </div>
 
                 <h1 className="font-serif text-[2.25rem] font-medium leading-[1.05] tracking-tight text-foreground sm:text-[2.75rem] lg:text-[3.25rem]">
@@ -115,11 +120,21 @@ export function ProjectBanner({ project }: ProjectBannerProps): ReactNode {
                 </p>
               </div>
 
-              <ul className="flex flex-wrap gap-2 md:justify-end">
-                <MetaPill label={project.role} />
-                <MetaPill label={project.year} />
-                <MetaPill label={project.timeline} />
-              </ul>
+              <div className="flex flex-wrap items-center gap-3 md:justify-end">
+                <ul className="flex flex-wrap gap-2">
+                  <MetaPill label={project.role} />
+                  <MetaPill label={project.year} />
+                  <MetaPill label={project.timeline} />
+                </ul>
+                {project.status === "design-only" ? (
+                  <ProjectStatusIndicator
+                    status="design-only"
+                    variant="pill"
+                    className="shrink-0 text-[13px]"
+                    iconClassName="h-4 w-4"
+                  />
+                ) : null}
+              </div>
             </div>
           </div>
         </div>
