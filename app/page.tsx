@@ -8,11 +8,15 @@ import type { ReactNode } from "react";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = createMetadata({
-  title: "Home",
-  description: `Welcome to ${siteConfig.name}. ${siteConfig.description}`,
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...createMetadata({
+    description: siteConfig.description,
+    path: "/",
+  }),
+  title: {
+    absolute: siteConfig.title,
+  },
+};
 
 export default async function HomePage(): Promise<ReactNode> {
   const projects = await listProjects({ publishedOnly: true });

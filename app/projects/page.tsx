@@ -10,7 +10,8 @@ export const revalidate = 60;
 
 export const metadata: Metadata = createMetadata({
   title: "Projects",
-  description: "Selected work and case studies.",
+  description:
+    "Selected projects by Shashank — from AI products to campus apps, design systems, and frontend engineering work.",
   path: "/projects",
 });
 

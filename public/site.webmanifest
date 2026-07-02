@@ -1,11 +1,11 @@
 {
-  "name": "Your Site Name",
-  "short_name": "Site",
-  "description": "A modern, accessible landing page template built with Next.js, Tailwind CSS, and TypeScript.",
+  "name": "Shashank",
+  "short_name": "Shashank",
+  "description": "Design engineer & frontend engineer — projects, case studies, and open UI components.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0066FF",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "/icon-192.png",

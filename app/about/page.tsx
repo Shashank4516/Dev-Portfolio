@@ -12,7 +12,8 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
   title: "About",
-  description: "About me, background, and how to get in touch.",
+  description:
+    "About Shashank — design engineer and frontend engineer. Background, skills, experience, and how to get in touch.",
   path: "/about",
 });
 

@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = createMetadata({
   title: "Components",
   description:
-    "Reusable UI components you can preview and drop into your own projects.",
+    "Open React UI components by Shashank — GSAP animations, Motion interactions, WebGL effects, and more. Preview live and install via CLI.",
   path: "/components",
 });
 

@@ -1,39 +1,44 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "Portfolio",
+  name: "Shashank",
+  title: "Shashank — Design Engineer & Frontend Engineer",
   description:
-    "A modern, accessible portfolio template built with Next.js, Tailwind CSS, and TypeScript.",
-  url: "https://example.com",
+    "Independent design engineer building calm, considered interfaces with React, Next.js, GSAP, and WebGL. Projects, case studies, and open UI components.",
+  url: "https://shashankk.dev",
   email: "shashankmalik23156@gmail.com",
   ogImage: "/og-image.png",
-  creator: "@yourhandle",
   authors: [
     {
-      name: "Your Name",
-      url: "https://example.com",
+      name: "Shashank",
+      url: "https://shashankk.dev",
     },
   ],
   keywords: [
+    "Shashank",
+    "design engineer",
+    "frontend engineer",
     "portfolio",
-    "personal site",
-    "Next.js",
     "React",
-    "Tailwind CSS",
+    "Next.js",
+    "GSAP",
+    "WebGL",
+    "UI components",
     "TypeScript",
+    "Tailwind CSS",
   ],
 } as const;
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
   authors: [...siteConfig.authors],
-  creator: siteConfig.creator,
+  creator: siteConfig.name,
   publisher: siteConfig.name,
   robots: {
     index: true,
@@ -53,7 +58,7 @@ export const baseMetadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: siteConfig.name,
+    title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
     images: [
@@ -61,16 +66,15 @@ export const baseMetadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: siteConfig.title,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
+    title: siteConfig.title,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: siteConfig.creator,
   },
   manifest: "/site.webmanifest",
 };
@@ -90,29 +94,31 @@ export function createMetadata({
 }): Metadata {
   const url = `${siteConfig.url}${path}`;
   const ogImage = image ?? siteConfig.ogImage;
+  const pageTitle = title ?? siteConfig.title;
+  const pageDescription = description ?? siteConfig.description;
 
   return {
-    title,
-    description,
+    ...(title ? { title } : {}),
+    description: pageDescription,
     alternates: {
       canonical: path,
     },
     openGraph: {
-      title: title ?? siteConfig.name,
-      description: description ?? siteConfig.description,
+      title: pageTitle,
+      description: pageDescription,
       url,
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: title ?? siteConfig.name,
+          alt: pageTitle,
         },
       ],
     },
     twitter: {
-      title: title ?? siteConfig.name,
-      description: description ?? siteConfig.description,
+      title: pageTitle,
+      description: pageDescription,
       images: [ogImage],
     },
     ...(noIndex && {
