@@ -1,6 +1,5 @@
 import { Nav } from "@/components/layout/nav";
 import { PageBackdrop } from "@/components/layout/page-backdrop";
-import { PageFooterBlur } from "@/components/layout/page-footer-blur";
 import { Providers } from "@/components/layout/providers";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { baseMetadata } from "@/lib/metadata";
@@ -73,7 +72,6 @@ export default async function RootLayout({
             </>
           )}
           {children}
-          {isAdmin ? null : <PageFooterBlur />}
         </Providers>
       </body>
     </html>
