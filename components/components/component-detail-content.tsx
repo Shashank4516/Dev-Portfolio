@@ -87,16 +87,31 @@ export async function ComponentDetailContent({
             <h2 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
               Add to your project
             </h2>
-            <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.55] tracking-tight text-foreground/60 sm:text-[16px]">
-              Install peer dependencies, then add the files with the CLI or copy
-              them manually from this repo. Follow the usage example below for
-              imports and markup.
+            <p className="mt-3 max-w-[62ch] text-[15px] leading-[1.55] tracking-tight text-foreground/60 sm:text-[16px]">
+              Run the CLI to copy files into your project. Default output is
+              TypeScript + Tailwind. For Vite without Tailwind, add{" "}
+              <code className="rounded-md bg-foreground/6 px-1.5 py-0.5 font-mono text-[13px] text-foreground/75">
+                --framework vite --lang js --styling css
+              </code>
+              .
             </p>
           </div>
 
           <div className="mt-10 flex flex-col gap-8 border-t border-foreground/8 pt-10 sm:mt-12 sm:pt-12">
+            {component.npmPackage && component.cliInstall ? (
+              <ComponentInstallBlock
+                label="1. Add via CLI (recommended)"
+                code={component.cliInstall}
+                highlightedHtml={cliInstallHtml}
+              />
+            ) : null}
+
             <ComponentInstallBlock
-              label="1. Install dependencies"
+              label={
+                component.npmPackage && component.cliInstall
+                  ? "2. Install dependencies"
+                  : "1. Install dependencies"
+              }
               code={component.npmInstall}
               highlightedHtml={npmInstallHtml}
             />
@@ -129,14 +144,6 @@ export async function ComponentDetailContent({
                   ))}
                 </ul>
               </div>
-            ) : null}
-
-            {component.npmPackage && component.cliInstall ? (
-              <ComponentInstallBlock
-                label="2. Install via CLI (recommended)"
-                code={component.cliInstall}
-                highlightedHtml={cliInstallHtml}
-              />
             ) : null}
 
             {manualInstall ? (

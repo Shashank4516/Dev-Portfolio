@@ -4,6 +4,26 @@ export type ComponentDependency = {
   note?: string;
 };
 
+const CLI_PACKAGE = "@shashank-portfolio/cli";
+const CLI_BIN = "shashank-ui";
+
+/** Single-line npx command shown on cards and detail headers. */
+export function npxInstallCommand(slug: string): string {
+  return `npx ${CLI_PACKAGE} add ${slug} --framework next`;
+}
+
+function cliInstallCommand(slug: string): string {
+  return `# Default — TypeScript + Tailwind (Next.js)
+${npxInstallCommand(slug)}
+
+# Vite + JavaScript + plain CSS (no TypeScript or Tailwind required)
+npx ${CLI_PACKAGE} add ${slug} --framework vite --lang js --styling css
+
+# Or install the CLI globally
+npm i -g ${CLI_PACKAGE}
+${CLI_BIN} add ${slug} --framework vite --lang js --styling css`;
+}
+
 export type ComponentRecord = {
   id: string;
   slug: string;
@@ -51,16 +71,16 @@ export const COMPONENTS: readonly ComponentRecord[] = [
       "ScrollTrigger runs once when entering view",
       "Respects prefers-reduced-motion",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install gsap @gsap/react",
+    cliInstall: cliInstallCommand("customer-stats"),
     dependencies: [
       { name: "gsap", version: "^3.15.0" },
       { name: "@gsap/react", version: "^2.1.2", note: "useGSAP hook" },
     ],
     importPath: "@/components/components/customer-stats",
     copyPaths: [
-      "components/components/customer-stats.tsx",
-      "public/components/customer-stats/",
+      "packages/cli/registry/customer-stats/",
     ],
     usageCode: `"use client";
 
@@ -91,14 +111,15 @@ export function HeroBadges() {
       "ResizeObserver keeps floor and walls aligned on layout changes",
       "Reset control re-mounts chips for a clean drop animation",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install matter-js",
+    cliInstall: cliInstallCommand("stack"),
     dependencies: [
       { name: "matter-js", version: "^0.20.0" },
       { name: "lucide-react", version: "^0.562.0", note: "reset icon" },
     ],
     importPath: "@/components/about/stack",
-    copyPaths: ["components/about/stack.tsx"],
+    copyPaths: ["packages/cli/registry/stack/"],
     usageCode: `import { Stack } from "@/components/about/stack";
 
 export default function AboutSection() {
@@ -130,11 +151,9 @@ export default function AboutSection() {
       "Core-only CLI — your markup, your layout",
       "Light/dark gradient via CSS (.tp_text_invert)",
     ],
-    npmPackage: "@shashank-portfolio/cli",
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install gsap @gsap/react",
-    cliInstall: `npx @shashank-portfolio/cli add text-invert --framework next
-# or
-npx @shashank-portfolio/cli add text-invert --framework vite`,
+    cliInstall: cliInstallCommand("text-invert"),
     dependencies: [
       { name: "gsap", version: "^3.13.0" },
       { name: "@gsap/react", version: "^2.1.0", note: "useTextInvert hook" },
@@ -183,13 +202,13 @@ export function AboutSection() {
       "Accepts tech names or full TechItem objects with custom logo URLs",
       "Accessible list with project-scoped aria-label",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install next",
+    cliInstall: cliInstallCommand("tech-loop"),
     dependencies: [{ name: "next", version: "^16.0.0", note: "Image component" }],
     importPath: "@/components/projects/project-tech-loop",
     copyPaths: [
-      "components/projects/project-tech-loop.tsx",
-      "lib/tech-logos.ts",
+      "packages/cli/registry/tech-loop/",
     ],
     usageCode: `"use client";
 
@@ -225,11 +244,12 @@ export function ProjectTech() {
       "ResizeObserver keeps canvas resolution in sync",
       "Static fallback image while textures load",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install ogl",
+    cliInstall: cliInstallCommand("portrait-morph"),
     dependencies: [{ name: "ogl", version: "^1.0.11" }],
     importPath: "@/components/hero/portrait-morph",
-    copyPaths: ["components/hero/portrait-morph.tsx"],
+    copyPaths: ["packages/cli/registry/portrait-morph/"],
     usageCode: `"use client";
 
 import { PortraitMorph } from "@/components/hero/portrait-morph";
@@ -267,14 +287,15 @@ export function HeroPortrait() {
       "Focus-visible expand matches hover behavior",
       "Configurable email via prop",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install motion lucide-react",
+    cliInstall: cliInstallCommand("contact-button"),
     dependencies: [
       { name: "motion", version: "^12.0.0" },
       { name: "lucide-react", version: "^0.562.0", note: "Mail, Copy, Check icons" },
     ],
     importPath: "@/components/contact/contact-button",
-    copyPaths: ["components/contact/contact-button.tsx"],
+    copyPaths: ["packages/cli/registry/contact-button/"],
     usageCode: `"use client";
 
 import { ContactButton } from "@/components/contact/contact-button";
@@ -304,11 +325,12 @@ export function HeroCtas() {
       "Optional swapText for alternate back-face copy",
       "Keyboard focus and reduced-motion safe",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install motion",
+    cliInstall: cliInstallCommand("letter-swap"),
     dependencies: [{ name: "motion", version: "^12.0.0" }],
     importPath: "@/components/ui/letter-swap",
-    copyPaths: ["components/ui/letter-swap.tsx"],
+    copyPaths: ["packages/cli/registry/letter-swap/"],
     usageCode: `"use client";
 
 import { LetterSwap } from "@/components/ui/letter-swap";
@@ -349,16 +371,16 @@ export function AboutHeading() {
       "Click interaction automatically advances the card order",
       "Respects prefers-reduced-motion",
     ],
-    npmPackage: null,
+    npmPackage: CLI_PACKAGE,
     npmInstall: "npm install gsap @gsap/react",
+    cliInstall: cliInstallCommand("infinity-card-swap"),
     dependencies: [
       { name: "gsap", version: "^3.15.0" },
       { name: "@gsap/react", version: "^2.1.2", note: "useGSAP hook" },
     ],
     importPath: "@/components/components/infinity-card-swap",
     copyPaths: [
-      "components/components/infinity-card-swap.tsx",
-      "public/components/infinity-card-swap/",
+      "packages/cli/registry/infinity-card-swap/",
     ],
     usageCode: `"use client";
 
