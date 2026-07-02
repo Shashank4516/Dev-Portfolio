@@ -22,15 +22,19 @@ Manage projects at **`/admin`** without editing `lib/projects-data.ts`.
 
 5. Restart dev server, open [http://localhost:3000/admin/login](http://localhost:3000/admin/login).
 
-## Image uploads on Vercel
+## Image uploads
 
-Admin uploads use **Vercel Blob** in production (Vercel’s filesystem is read-only).
+When **`DATABASE_URL`** is set (Railway, Supabase, etc.), admin uploads save the **image bytes in Postgres** (`MediaAsset` table) and return a URL like `/api/media/clxyz…`. Vercel serves them from the database — no Blob or local disk needed.
 
-1. In the [Vercel dashboard](https://vercel.com) → your project → **Storage** → create a **Blob** store (or use an existing one).
-2. Connect it to the project — Vercel adds `BLOB_READ_WRITE_TOKEN` automatically.
-3. Redeploy. New uploads return a `https://….public.blob.vercel-storage.com/...` URL stored in the database.
+Fallback order:
 
-Local dev without `BLOB_READ_WRITE_TOKEN` still saves to `public/uploads/projects/`.
+1. **Database** (`MediaAsset`) if `DATABASE_URL` is configured  
+2. **Vercel Blob** if `BLOB_READ_WRITE_TOKEN` is set (no DB)  
+3. **Local folder** `public/uploads/projects/` in dev without a database  
+
+### Vercel + Railway
+
+Ensure **`DATABASE_URL`** on Vercel points to your Railway Postgres (public URL). Redeploy, then re-upload project images in admin.
 
 ## Commands
 
@@ -46,7 +50,7 @@ Local dev without `BLOB_READ_WRITE_TOKEN` still saves to `public/uploads/project
 - **Tech loop preview** in the editor (svgl logos + optional custom logo URL)
 - **Uniform 16:10 card images** on the public grid, with drag/zoom crop in the admin form
 - **Draft / published** toggle
-- Image upload → **Vercel Blob** on production (`BLOB_READ_WRITE_TOKEN`), local `public/uploads/projects/` in dev
+- Image upload → **Postgres `MediaAsset`** when `DATABASE_URL` is set; optional Vercel Blob or local disk otherwise
 - Public site uses **ISR (60s)** + revalidate on save
 
 ## Security

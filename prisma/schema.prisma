@@ -90,3 +90,11 @@ model CaseStudy {
 
   @@index([projectId, sortOrder])
 }
+
+/// Binary image blobs for admin uploads (served via /api/media/:id)
+model MediaAsset {
+  id          String   @id @default(cuid())
+  data        Bytes
+  contentType String
+  createdAt   DateTime @default(now())
+}

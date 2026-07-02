@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
   // Shiki is server-only; keep it out of the client/Turbopack graph
   serverExternalPackages: ["shiki"],
   images: {
+    localPatterns: [
+      {
+        pathname: "/api/media/**",
+      },
+      {
+        pathname: "/uploads/projects/**",
+      },
+    ],
     remotePatterns: [
       {
         protocol: "https",

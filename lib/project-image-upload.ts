@@ -6,6 +6,9 @@ import { randomUUID } from "node:crypto";
 
 import { put } from "@vercel/blob";
 
+import { isDatabaseConfigured } from "@/lib/db";
+import { createMediaAsset } from "@/lib/media-assets-repository";
+
 export type ProjectImageUploadInput = {
   buffer: Buffer;
   contentType: string;
@@ -47,6 +50,12 @@ async function uploadToLocalDisk(
   return `/uploads/projects/${filename}`;
 }
 
+async function uploadToDatabase(
+  input: ProjectImageUploadInput
+): Promise<string> {
+  return createMediaAsset(input.buffer, input.contentType);
+}
+
 async function uploadToVercelBlob(
   input: ProjectImageUploadInput
 ): Promise<string> {
@@ -62,13 +71,17 @@ async function uploadToVercelBlob(
 export async function uploadProjectImage(
   input: ProjectImageUploadInput
 ): Promise<string> {
+  if (isDatabaseConfigured()) {
+    return uploadToDatabase(input);
+  }
+
   if (blobStorageConfigured()) {
     return uploadToVercelBlob(input);
   }
 
   if (isVercelRuntime()) {
     throw new Error(
-      "Image upload is not configured. Add BLOB_READ_WRITE_TOKEN in Vercel (Storage → Blob) and redeploy."
+      "Image upload needs DATABASE_URL on Vercel so images save to your database."
     );
   }
 
