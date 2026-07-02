@@ -1,0 +1,32 @@
+/* Scroll text invert — add class tp_text_invert to any headline */
+.tp_text_invert > div {
+  display: block;
+  background-size: 200% 100%;
+  background-position-x: 100%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(
+    to right,
+    rgb(0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.5) 50%
+  );
+}
+
+.dark .tp_text_invert > div {
+  background-image: linear-gradient(
+    to right,
+    rgb(255, 255, 255) 50%,
+    rgba(255, 255, 255, 0.5) 50%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp_text_invert > div {
+    background-position-x: 0;
+    color: inherit;
+    background-image: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+}

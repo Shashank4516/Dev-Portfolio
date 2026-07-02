@@ -14,9 +14,31 @@ export type ManualInstallBundle = {
   footer?: string;
 };
 
+/** Resolve source files in dev (monorepo) and production (app root only). */
 function readRepoFile(...segments: string[]): string {
-  const repoRoot = path.resolve(process.cwd(), "..");
-  return readFileSync(path.join(repoRoot, ...segments), "utf8");
+  const cwd = process.cwd();
+  const appRelative =
+    segments[0] === "rbp-portfolio" ? segments.slice(1) : segments;
+
+  const candidates = [
+    path.join(cwd, ...appRelative),
+    path.join(cwd, "..", ...segments),
+    path.join(cwd, "..", "rbp-portfolio", ...appRelative),
+  ];
+
+  for (const filePath of candidates) {
+    try {
+      return readFileSync(filePath, "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+        throw error;
+      }
+    }
+  }
+
+  throw new Error(
+    `Manual install source not found: ${segments.join("/")}`
+  );
 }
 
 export function getManualInstallBundle(
@@ -24,11 +46,11 @@ export function getManualInstallBundle(
 ): ManualInstallBundle | null {
   switch (slug) {
     case "text-invert": {
-      const registry = ["packages", "cli", "registry", "text-invert"];
-      const splitText = readRepoFile(...registry, "split-text.ts");
-      const textInvert = readRepoFile(...registry, "text-invert.ts");
-      const useTextInvert = readRepoFile(...registry, "use-text-invert.ts");
-      const css = readRepoFile(...registry, "text-invert.css");
+      const base = ["lib", "manual-install", "text-invert"];
+      const splitText = readRepoFile(...base, "split-text.ts");
+      const textInvert = readRepoFile(...base, "text-invert.ts");
+      const useTextInvert = readRepoFile(...base, "use-text-invert.ts");
+      const css = readRepoFile(...base, "text-invert.css");
 
       return {
         intro:
@@ -50,7 +72,6 @@ import "@/styles/text-invert.css";`,
 
     case "customer-stats": {
       const code = readRepoFile(
-        "rbp-portfolio",
         "components",
         "components",
         "customer-stats.tsx"
@@ -70,12 +91,7 @@ import "@/styles/text-invert.css";`,
     }
 
     case "stack": {
-      const code = readRepoFile(
-        "rbp-portfolio",
-        "components",
-        "about",
-        "stack.tsx"
-      );
+      const code = readRepoFile("components", "about", "stack.tsx");
 
       return {
         intro:
@@ -86,12 +102,11 @@ import "@/styles/text-invert.css";`,
 
     case "tech-loop": {
       const loop = readRepoFile(
-        "rbp-portfolio",
         "components",
         "projects",
         "project-tech-loop.tsx"
       );
-      const logos = readRepoFile("rbp-portfolio", "lib", "tech-logos.ts");
+      const logos = readRepoFile("lib", "tech-logos.ts");
 
       return {
         intro:
@@ -108,12 +123,7 @@ import "@/styles/text-invert.css";`,
     }
 
     case "portrait-morph": {
-      const code = readRepoFile(
-        "rbp-portfolio",
-        "components",
-        "hero",
-        "portrait-morph.tsx"
-      );
+      const code = readRepoFile("components", "hero", "portrait-morph.tsx");
 
       return {
         intro:
@@ -123,12 +133,7 @@ import "@/styles/text-invert.css";`,
     }
 
     case "contact-button": {
-      const code = readRepoFile(
-        "rbp-portfolio",
-        "components",
-        "contact",
-        "contact-button.tsx"
-      );
+      const code = readRepoFile("components", "contact", "contact-button.tsx");
 
       return {
         intro:

@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
       {
         pathname: "/uploads/projects/**",
       },
+      {
+        pathname: "/**",
+      },
     ],
     remotePatterns: [
       {
