@@ -193,7 +193,7 @@ function renderPreview(slug: string, embed: boolean): ReactNode {
     case "contact-button":
       return (
         <div className="grid h-full w-full place-items-center">
-          <ContactButton email="hello@example.com" />
+          <ContactButton />
         </div>
       );
     case "letter-swap":

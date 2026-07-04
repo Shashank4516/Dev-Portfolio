@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -10,6 +10,19 @@ import { ShaderFlow } from "../shaders/shader-flow";
 
 const CARD_FADE_MASK =
   "radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)";
+
+const SOCIAL_LINKS = [
+  { href: `mailto:${siteConfig.email}`, label: "Email", kind: "email" as const },
+  ...(siteConfig.social.github
+    ? [{ href: siteConfig.social.github, label: "GitHub", kind: "github" as const }]
+    : []),
+  ...(siteConfig.social.linkedin
+    ? [{ href: siteConfig.social.linkedin, label: "LinkedIn", kind: "linkedin" as const }]
+    : []),
+  ...(siteConfig.social.x
+    ? [{ href: siteConfig.social.x, label: "X", kind: "x" as const }]
+    : []),
+];
 
 export function ContactCard(): ReactNode {
   return (
@@ -42,21 +55,20 @@ export function ContactCard(): ReactNode {
 
               <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
                 <div className="flex items-center gap-3 opacity-75">
-                  <SocialIcon
-                    href={`mailto:${siteConfig.email}`}
-                    label="Email"
-                    lucideIcon={Mail}
-                  />
-                  <SocialIcon
-                    href="https://www.linkedin.com"
-                    label="LinkedIn"
-                    imageSrc="/linkedin.svg"
-                  />
-                  <SocialIcon
-                    href="https://x.com"
-                    label="X"
-                    imageSrc="/x.svg"
-                  />
+                  {SOCIAL_LINKS.map((link) => (
+                    <SocialIcon
+                      key={link.label}
+                      href={link.href}
+                      label={link.label}
+                      {...(link.kind === "email"
+                        ? { lucideIcon: Mail }
+                        : link.kind === "github"
+                          ? { lucideIcon: Github }
+                          : link.kind === "linkedin"
+                            ? { imageSrc: "/linkedin.svg" }
+                            : { imageSrc: "/x.svg" })}
+                    />
+                  ))}
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">
                   <p className="text-[13px] tracking-tight text-foreground/70">

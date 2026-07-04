@@ -7,6 +7,12 @@ export const siteConfig = {
     "Independent design engineer building calm, considered interfaces with React, Next.js, GSAP, and WebGL. Projects, case studies, and open UI components.",
   url: "https://shashankk.dev",
   email: "shashankmalik23156@gmail.com",
+  jobTitle: "Design Engineer & Frontend Engineer",
+  social: {
+    github: "https://github.com/shashankk",
+    linkedin: "",
+    x: "",
+  },
   ogImage: "/og-image.png",
   authors: [
     {

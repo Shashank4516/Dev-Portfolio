@@ -1,4 +1,5 @@
 import { CLI_PACKAGE } from "@/lib/cli-install-commands";
+import { siteConfig } from "@/lib/metadata";
 
 export type ComponentDependency = {
   name: string;
@@ -275,7 +276,7 @@ export function HeroPortrait() {
 import { ContactButton } from "@/components/contact/contact-button";
 
 export function HeroCtas() {
-  return <ContactButton email="you@example.com" />;
+  return <ContactButton email="${siteConfig.email}" />;
 }`,
   },
   {

@@ -122,7 +122,7 @@ Edit `lib/metadata.ts` to update:
 - Social media handles
 - Keywords and authors
 
-The default `siteConfig.url` is `https://example.com` — replace it with your production URL before deploying so OpenGraph and the sitemap emit correct absolute URLs.
+Production site: [shashankk.dev](https://shashankk.dev). Set `siteConfig.url` in `lib/metadata.ts` if you deploy elsewhere so OpenGraph and the sitemap emit correct absolute URLs.
 
 ### 2. Replace Brand & Portrait
 
