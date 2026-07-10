@@ -12,10 +12,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, index }: ProjectCardProps): ReactNode {
   return (
-    <FadeIn
-      delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
-    >
+    <FadeIn delay={Math.min(index * 0.06, 0.3)} className="h-full">
       <ProjectCardInteractive project={project} index={index} />
     </FadeIn>
   );
