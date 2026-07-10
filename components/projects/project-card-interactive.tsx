@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { ProjectIcon } from "@/lib/project-icons";
 import type { ProjectRecord } from "@/lib/projects-types";
 
+import { GoLiveButton } from "./go-live-button";
 import { ProjectCardGallery } from "./project-card-gallery";
 import { ProjectStatusIndicator } from "./project-status-indicator";
 
@@ -48,7 +49,7 @@ export function ProjectCardInteractive({
 
       <Link
         href={`/projects/${project.slug}`}
-        className="focus-ring flex flex-col gap-2.5 rounded-2xl px-1 pb-2 outline-offset-4"
+        className="focus-ring flex flex-col gap-2.5 rounded-2xl px-1 outline-offset-4"
       >
         <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
           {project.tagline}
@@ -56,10 +57,16 @@ export function ProjectCardInteractive({
         <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
           {project.description}
         </p>
-        <p className="text-[12px] tracking-tight text-foreground/50">
+      </Link>
+
+      <div className="flex items-end justify-between gap-3 px-1 pb-2 pt-0.5">
+        <p className="min-w-0 text-[12px] tracking-tight text-foreground/50">
           {project.meta}
         </p>
-      </Link>
+        {project.status === "live" && project.liveUrl ? (
+          <GoLiveButton url={project.liveUrl} size="sm" />
+        ) : null}
+      </div>
     </article>
   );
 }

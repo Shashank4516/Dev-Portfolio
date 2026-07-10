@@ -1,13 +1,11 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const ARROW_EASE = [0.22, 1, 0.36, 1] as const;
-
 import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
+import { GoLiveButton } from "@/components/projects/go-live-button";
 import { ProjectStatusIndicator } from "@/components/projects/project-status-indicator";
 import { ShaderFlow } from "@/components/shaders/shader-flow";
 import { PROJECT_BANNER_ASPECT_RATIO } from "@/lib/projects-types";
@@ -147,40 +145,6 @@ export function ProjectBanner({ project }: ProjectBannerProps): ReactNode {
         </div>
       </div>
     </header>
-  );
-}
-
-function GoLiveButton({ url }: { url: string }): ReactNode {
-  return (
-    <motion.a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial="rest"
-      // whileHover="hover"
-      className="focus-ring inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-foreground/8 bg-background px-4 py-2.5 text-sm font-medium tracking-tight text-foreground shadow-sm transition-colors hover:bg-foreground/5 sm:px-5"
-      aria-label="Open live project in a new tab"
-    >
-      Go live
-      <motion.span
-        className="inline-flex text-foreground/70"
-        variants={{
-          rest: { x: 0, y: 0 },
-          hover: {
-            x: [0, 4, 0],
-            y: [0, -4, 0],
-            transition: {
-              duration: 0.5,
-              ease: ARROW_EASE,
-              times: [0, 0.4, 1],
-            },
-          },
-        }}
-        aria-hidden="true"
-      >
-        <ArrowRight className="h-3.5 w-3.5 -rotate-40" strokeWidth={2.25} />
-      </motion.span>
-    </motion.a>
   );
 }
 
