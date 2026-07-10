@@ -31,7 +31,7 @@ const CHIPS: Chip[] = [
     slug: "nextdotjs",
     bg: "#1f1f1f",
     fg: "#ffffff",
-    iconUrl: "https://cdn.simpleicons.org/nextdotjs",
+    iconUrl: "https://cdn.simpleicons.org/nextdotjs/000000",
   },
   { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
   { label: "shadcn/ui", slug: "shadcnui", bg: "#5b54ff", fg: "#ffffff" },
@@ -361,7 +361,7 @@ function ChipPill({ chip }: { chip: Chip }): ReactNode {
           alt=""
           width={18}
           height={18}
-          className={`h-5 w-5 ${chip.label === "Next.js" ? "dark:invert" : ""}`}
+          className="h-5 w-5"
           draggable={false}
         />
       </span>

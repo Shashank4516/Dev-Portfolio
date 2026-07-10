@@ -1,5 +1,5 @@
 /** PNG/SVG assets that need inversion on dark backgrounds */
-const TECH_INVERT_IN_DARK = new Set(["Next.js"]);
+const TECH_INVERT_IN_DARK = new Set(["shadcn/ui"]);
 
 export function getTechLogoImageClass(name: string): string {
   if (TECH_INVERT_IN_DARK.has(name)) {
@@ -22,6 +22,7 @@ const TECH_SLUGS: Record<string, string> = {
   "Node.js": "nodedotjs",
   Stripe: "stripe",
   GSAP: "gsap",
+  "shadcn/ui": "shadcnui",
   "Sanity CMS": "sanity",
   Supabase: "supabase",
   Vite: "vite",
@@ -35,9 +36,18 @@ const TECH_SLUGS: Record<string, string> = {
   Motion: "framer",
 };
 
+/** Force explicit icon colors (hex without #) */
+const TECH_COLORS: Record<string, string> = {
+  "Next.js": "000000",
+};
+
 export function getTechLogoUrl(name: string): string | null {
   const slug = TECH_SLUGS[name];
-  return slug ? `https://cdn.simpleicons.org/${slug}` : null;
+  if (!slug) return null;
+  const color = TECH_COLORS[name];
+  return color
+    ? `https://cdn.simpleicons.org/${slug}/${color}`
+    : `https://cdn.simpleicons.org/${slug}`;
 }
 
 /** @deprecated Use getTechLogoUrl */

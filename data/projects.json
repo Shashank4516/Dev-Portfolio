@@ -175,5 +175,66 @@
     ],
     "published": true,
     "sortOrder": 2
+  },
+  {
+    "id": "archiora",
+    "slug": "archiora",
+    "icon": "layers",
+    "iconLabel": "ARCHIORA",
+    "title": "Archiora",
+    "tagline": "An architecture agency site where bold imagery, clear services, and motion sell the craft before the first consultation.",
+    "description": "Archiora is a live architecture agency homepage — full-bleed project photography, structured service pages, and a consultation flow built to feel premium on every screen.",
+    "summary": "Archiora is an architecture agency website I designed in Figma and built with React, Tailwind CSS, shadcn/ui, and GSAP. The site positions the studio around modern residential and commercial work — leading with a cinematic hero, project stats, and a clear path to consultation. Motion is used to reveal content on scroll without competing with the photography, and the component system keeps layouts consistent from hero through services, pricing, and contact.",
+    "meta": "Frontend Developer & Designer, 2025",
+    "role": "Frontend Developer & Designer",
+    "year": "2025",
+    "timeline": "Shipped",
+    "liveUrl": "https://architecture-flax-nine.vercel.app/",
+    "status": "live",
+    "imageRatio": 1.76,
+    "backgroundImage": "/project-backgrounds/blueprint.webp",
+    "hasPin": false,
+    "images": [
+      {
+        "src": "/Arc.png",
+        "alt": "Archiora architecture agency homepage — hero with geometric facade photography and consultation CTA",
+        "fit": "cover",
+        "focalX": 50,
+        "focalY": 42
+      }
+    ],
+    "techStack": [
+      { "name": "React" },
+      { "name": "Tailwind CSS" },
+      { "name": "shadcn/ui" },
+      { "name": "GSAP" },
+      { "name": "Figma" }
+    ],
+    "highlights": [
+      "Cinematic hero and project photography anchored by strong typographic hierarchy",
+      "shadcn/ui components for navigation, CTAs, and reusable layout primitives",
+      "GSAP scroll reveals that pace content without overshadowing the architecture",
+      "Fully responsive — services, projects, and consultation flow adapt cleanly across breakpoints"
+    ],
+    "caseStudies": [
+      {
+        "id": "hero",
+        "title": "Letting architecture lead the first impression",
+        "summary": "Architecture firms sell through visuals first. Archiora opens with full-bleed project imagery and a single headline that frames the studio's ambition.",
+        "challenge": "Agency sites often bury their best photography under UI chrome, dense copy, or generic stock layouts that could belong to any industry.",
+        "approach": "I designed the hero around one strong photograph and a restrained overlay — headline, subcopy, and a primary consultation CTA. A frosted stats card surfaces project count and completion metrics without breaking the immersion of the image.",
+        "outcome": "Visitors understand the studio's caliber within seconds and have an obvious next step to book a consultation."
+      },
+      {
+        "id": "system",
+        "title": "A component system that scales across the site",
+        "summary": "Beyond the hero, Archiora needs consistent patterns for services, project grids, pricing, and contact — without rebuilding every section from scratch.",
+        "challenge": "Architecture sites mix editorial layouts with functional UI. Inconsistent spacing, buttons, and cards make the experience feel stitched together rather than designed.",
+        "approach": "I prototyped the full site structure in Figma, then implemented with Tailwind CSS and shadcn/ui for buttons, navigation, and cards. GSAP handles section entrances and stat counters while keeping motion subtle enough for a professional audience.",
+        "outcome": "A cohesive site that reads as one product — fast to extend, consistent on mobile, and live at scale on Vercel."
+      }
+    ],
+    "published": true,
+    "sortOrder": 3
   }
 ]
