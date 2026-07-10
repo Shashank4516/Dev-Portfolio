@@ -30,6 +30,8 @@ export type CaseStudy = {
 export type ProjectImage = {
   src: string;
   alt: string;
+  /** How the image fills its frame — use "contain" for full app screenshots */
+  fit?: "cover" | "contain";
   /** Horizontal focal point for object-position (0–100). Default 50. */
   focalX?: number;
   /** Vertical focal point for object-position (0–100). Default 50. */
@@ -53,6 +55,10 @@ export type ProjectRecord = {
   timeline: string;
   imageRatio: number;
   images: ProjectImage[];
+  /** Full-bleed ambient image revealed behind the preview frame on card hover */
+  backgroundImage?: string;
+  /** Show pin icon in the preview shell */
+  hasPin?: boolean;
   techStack: TechItem[];
   highlights: string[];
   caseStudies: CaseStudy[];

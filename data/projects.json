@@ -1,0 +1,179 @@
+[
+  {
+    "id": "luminaire",
+    "slug": "luminaire",
+    "icon": "wand",
+    "iconLabel": "LUMINAIRE",
+    "title": "Luminaire",
+    "tagline": "AI image generation with pre-built filters — so anyone can create, not just prompt engineers.",
+    "description": "Luminaire helps people generate images without writing complex prompts, using curated filters while still supporting full custom generation when you want control.",
+    "summary": "Luminaire is an AI image generation product built around a simple idea: most people do not know how to prompt well, but they know what they want to see. The app offers pre-built visual filters—styled presets that handle the prompt engineering behind the scenes—alongside a free-form prompt path for power users. I designed the interface in Figma and built the full stack with React, Node.js, TypeScript, and PostgreSQL.",
+    "meta": "Full Stack Developer & Designer, 2025",
+    "role": "Full Stack Developer & Designer",
+    "year": "2025",
+    "timeline": "Ongoing",
+    "liveUrl": "https://www.luminaire.cloud/",
+    "status": "live",
+    "imageRatio": 1.58,
+    "backgroundImage": "/project-backgrounds/blueprint.png",
+    "hasPin": false,
+    "images": [
+      {
+        "src": "/Luminiare2.png",
+        "alt": "Luminaire landing page — AI image generation with hero copy and generated image gallery",
+        "fit": "fill"
+      }
+    ],
+    "techStack": [
+      { "name": "React" },
+      { "name": "Node.js" },
+      { "name": "TypeScript" },
+      { "name": "PostgreSQL" },
+      { "name": "Figma" }
+    ],
+    "highlights": [
+      "Pre-built filters lower the barrier for users who struggle with prompt writing",
+      "Custom prompt generation for users who want full creative control",
+      "End-to-end product design in Figma and full-stack implementation",
+      "Chat-based workflow with model selection and generation history"
+    ],
+    "caseStudies": [
+      {
+        "id": "filters",
+        "title": "Pre-built filters instead of blank prompts",
+        "summary": "Many users open an image AI tool, stare at an empty prompt box, and leave. Luminaire routes them through curated filters first.",
+        "challenge": "Prompt engineering is a skill most casual creators do not have. Asking everyone to describe lighting, lens, style, and composition upfront creates friction and weak results.",
+        "approach": "We designed a library of pre-built filters—visual presets like “3D abstract worlds,” “brand concepts,” and “motion-inspired portraits”—that encode strong prompts behind a single click. Users pick a filter, optionally tweak, and generate. Advanced users can still type a full custom prompt when they want.",
+        "outcome": "The filter-first flow gives beginners a fast path to good output while keeping the product useful for experienced users who prefer raw prompting."
+      },
+      {
+        "id": "product",
+        "title": "Designing the generation workspace",
+        "summary": "The UI combines chat history, model selection, and a gallery of popular prompts in one dark, focused workspace.",
+        "challenge": "Image generation tools often feel like either a bare text box or an overwhelming pro tool. Luminaire needed to feel approachable without hiding power features.",
+        "approach": "I prototyped the full experience in Figma—a sidebar for chat history, a central prompt surface with model picker, and a “popular image prompts” row that doubles as filter discovery. The visual language uses high contrast, soft glow accents, and clear hierarchy so generation feels like a creative studio, not a terminal.",
+        "outcome": "A cohesive dashboard that supports both guided filter-based generation and open-ended prompting in the same session."
+      }
+    ],
+    "published": true,
+    "sortOrder": 0
+  },
+  {
+    "id": "heybox",
+    "slug": "heybox",
+    "icon": "compass",
+    "iconLabel": "HEYBOX",
+    "title": "Heybox",
+    "tagline": "A creative agency landing page where motion, typography, and performance work as one system.",
+    "description": "Heybox is a digital agency homepage built to feel alive — GSAP-driven motion, sharp visual hierarchy, and a layout that holds up from mobile to desktop without sacrificing speed.",
+    "summary": "Heybox is a creative agency landing page I designed and built to showcase what a premium digital studio homepage can feel like in motion. The experience leans on GSAP for scroll-linked and entrance animations, paired with deliberate typography and spacing so every section reads clearly before it moves. Performance and responsiveness were treated as core requirements—not polish at the end—so animations stay smooth, layouts adapt cleanly, and the page remains fast on real devices.",
+    "meta": "Frontend Developer & Designer, 2025",
+    "role": "Frontend Developer & Designer",
+    "year": "2025",
+    "timeline": "In progress",
+    "status": "building",
+    "imageRatio": 1.74,
+    "backgroundImage": "/project-backgrounds/retro-rays.png",
+    "hasPin": false,
+    "images": [
+      {
+        "src": "/Heybox2.png",
+        "alt": "Heybox creative agency landing page — hero with bold typography, lime accent ribbon, and agency stats",
+        "fit": "fill"
+      }
+    ],
+    "techStack": [
+      { "name": "React" },
+      { "name": "Next.js" },
+      { "name": "TypeScript" },
+      { "name": "GSAP" },
+      { "name": "Tailwind CSS" },
+      { "name": "Figma" }
+    ],
+    "highlights": [
+      "GSAP scroll and entrance animations tuned for smooth, intentional motion",
+      "Strong visual hierarchy with serif display type and clear content zones",
+      "Responsive layout that preserves rhythm and readability across breakpoints",
+      "Performance-first implementation — lean assets, GPU-friendly transforms, reduced-motion support"
+    ],
+    "caseStudies": [
+      {
+        "id": "motion",
+        "title": "Motion that supports the story, not the other way around",
+        "summary": "Agency sites often over-animate. Heybox uses GSAP to guide attention—revealing stats, ribbon graphics, and CTAs in sequence rather than all at once.",
+        "challenge": "Landing pages for creative studios tend to pile on effects that look impressive in a demo but feel heavy in the browser—janky scroll, layout shift, and motion that competes with the message.",
+        "approach": "I scoped animations around what each section needs to communicate: staggered stat reveals, a flowing ribbon graphic that anchors the hero, and subtle hover states on primary actions. Transforms and opacity lead; expensive properties are avoided. ScrollTrigger timelines are scoped and cleaned up so interactions stay predictable on resize.",
+        "outcome": "A homepage that feels dynamic and crafted while staying performant—motion reinforces hierarchy instead of masking weak layout or typography."
+      },
+      {
+        "id": "design-system",
+        "title": "Typography and hierarchy as the foundation",
+        "summary": "Before animation, the page needed a clear type system and spatial rhythm so content worked even with motion turned off.",
+        "challenge": "Agency landings mix brand expression with dense information—location, stats, positioning copy, and multiple CTAs—without turning into visual noise.",
+        "approach": "I established a tight typographic scale: a large serif wordmark for brand presence, restrained sans-serif for navigation and body copy, and high-contrast accent green for actions. Spacing and grid rules keep the nav pill, hero copy, and stats row balanced on wide screens and stacked cleanly on mobile.",
+        "outcome": "A cohesive visual system where responsiveness feels intentional—sections reflow without losing emphasis, and the page reads clearly at every viewport."
+      }
+    ],
+    "published": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "accunex",
+    "slug": "accunex",
+    "icon": "line-chart",
+    "iconLabel": "ACCUNEX",
+    "title": "Accunex",
+    "tagline": "A professional landing page for an accounting firm — tax, GST, and compliance made clear.",
+    "description": "Accunex is a landing page for a firm handling tax audits, GST registration, and day-to-day accounting — designed to feel trustworthy, readable, and easy to navigate.",
+    "summary": "Accunex is a client landing page I designed and built for an accounting and tax services company. The site covers core offerings—tax audits, GST registration, and account handling—with a layout that prioritizes clarity and credibility over flash. I designed the experience in Figma, then implemented it in React with custom CSS and GSAP for scroll-driven motion that guides users through services, stats, and consultation CTAs without overwhelming a compliance-focused audience.",
+    "meta": "Frontend Developer & Designer, 2025",
+    "role": "Frontend Developer & Designer",
+    "year": "2025",
+    "timeline": "In progress",
+    "status": "building",
+    "imageRatio": 1.75,
+    "backgroundImage": "/project-backgrounds/inquiro.png",
+    "hasPin": false,
+    "images": [
+      {
+        "src": "/Agency.png",
+        "alt": "Accunex accounting landing page — hero with compliance stats, consultation CTA, and service highlights",
+        "fit": "cover",
+        "focalX": 50,
+        "focalY": 40
+      }
+    ],
+    "techStack": [
+      { "name": "React" },
+      { "name": "GSAP" },
+      { "name": "Tailwind CSS" },
+      { "name": "Figma" }
+    ],
+    "highlights": [
+      "Clear service positioning for tax audit, GST registration, and account handling",
+      "Trust-first visual hierarchy with stats, social proof, and consultation CTAs",
+      "GSAP scroll animations that reinforce credibility without distracting from content",
+      "Responsive layout built for business owners scanning on mobile and desktop"
+    ],
+    "caseStudies": [
+      {
+        "id": "trust",
+        "title": "Making compliance services feel approachable",
+        "summary": "Accounting firms need to signal expertise immediately. Accunex leads with compliance stats, client proof, and plain-language positioning.",
+        "challenge": "Tax and audit services are complex and easy to present as dense, intimidating blocks of text—especially for small business owners comparing firms online.",
+        "approach": "I structured the hero around a single promise—accounting that drives growth—supported by compliance rate, client count, and years in practice. Secondary actions stay visible but subordinate to the primary consultation CTA.",
+        "outcome": "A homepage that reads as professional and trustworthy within seconds, with a clear path to contact."
+      },
+      {
+        "id": "motion",
+        "title": "Subtle GSAP motion for a conservative audience",
+        "summary": "Motion on a finance site must feel polished, not playful. Animations reveal content in sequence rather than decorating the page.",
+        "challenge": "Creative agency-style animation would undermine trust for a tax and compliance brand.",
+        "approach": "I used GSAP for staggered stat reveals, hero entrance timing, and scroll-linked section transitions—keeping transforms lightweight and respecting reduced-motion preferences.",
+        "outcome": "A site that feels modern and alive while staying appropriate for accounting and tax services."
+      }
+    ],
+    "published": true,
+    "sortOrder": 2
+  }
+]

@@ -1,15 +1,16 @@
 "use client";
 
-import { Eye, EyeOff, Pencil, Trash2 } from "lucide-react";
+import { ExternalLink, Eye } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { AdminCard } from "@/components/admin/admin-card";
 import { CroppedProjectImage } from "@/components/projects/cropped-project-image";
 import { ProjectStatusIndicator } from "@/components/projects/project-status-indicator";
-import { PROJECT_CARD_ASPECT_RATIO } from "@/lib/projects-types";
-import { getPrimaryProjectImage } from "@/lib/projects-types";
+import {
+  getPrimaryProjectImage,
+  PROJECT_CARD_ASPECT_RATIO,
+} from "@/lib/projects-types";
 import type { ProjectRecord } from "@/lib/projects-types";
 
 type ProjectsListProps = {
@@ -17,35 +18,12 @@ type ProjectsListProps = {
 };
 
 export function ProjectsList({ projects }: ProjectsListProps): ReactNode {
-  const router = useRouter();
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-
-  async function handleDelete(id: string, title: string): Promise<void> {
-    if (!window.confirm(`Delete “${title}”? This cannot be undone.`)) return;
-    setDeletingId(id);
-    const res = await fetch(`/api/admin/projects/${id}`, { method: "DELETE" });
-    setDeletingId(null);
-    if (res.ok) {
-      router.refresh();
-    } else {
-      const data = (await res.json()) as { error?: string };
-      window.alert(data.error ?? "Delete failed");
-    }
-  }
-
   if (projects.length === 0) {
     return (
       <AdminCard>
         <p className="text-[15px] text-foreground/65">
-          No projects yet. Connect your database, run seed, or create your first
-          project.
+          No projects in <code>data/projects.json</code> yet.
         </p>
-        <Link
-          href="/admin/projects/new"
-          className="focus-ring mt-6 inline-flex cursor-pointer rounded-xl border border-foreground/10 bg-foreground px-4 py-2.5 text-sm font-medium text-background"
-        >
-          New project
-        </Link>
       </AdminCard>
     );
   }
@@ -69,14 +47,13 @@ export function ProjectsList({ projects }: ProjectsListProps): ReactNode {
                     <h3 className="text-lg font-medium tracking-tight text-foreground">
                       {project.title}
                     </h3>
-                    {project.published ? (
+                    {project.published !== false ? (
                       <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
                         <Eye className="h-3 w-3" aria-hidden />
                         Published
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-foreground/15 bg-foreground/5 px-2 py-0.5 text-[11px] font-medium text-foreground/55">
-                        <EyeOff className="h-3 w-3" aria-hidden />
                         Draft
                       </span>
                     )}
@@ -88,21 +65,12 @@ export function ProjectsList({ projects }: ProjectsListProps): ReactNode {
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-2">
                   <Link
-                    href={`/admin/projects/${project.id}/edit`}
+                    href={`/projects/${project.slug}`}
                     className="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-xl border border-foreground/10 bg-background px-3.5 py-2 text-sm font-medium text-foreground hover:bg-foreground/5"
                   >
-                    <Pencil className="h-3.5 w-3.5" aria-hidden />
-                    Edit
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                    View live
                   </Link>
-                  <button
-                    type="button"
-                    disabled={deletingId === project.id}
-                    onClick={() => void handleDelete(project.id, project.title)}
-                    className="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-xl border border-red-500/20 px-3.5 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-500/10 disabled:opacity-50 dark:text-red-400"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden />
-                    Delete
-                  </button>
                 </div>
               </div>
             </AdminCard>

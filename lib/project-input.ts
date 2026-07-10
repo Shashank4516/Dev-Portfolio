@@ -1,6 +1,21 @@
-import type { ProjectInput } from "@/lib/projects-repository";
 import type { ProjectPayload } from "@/lib/validations/project";
-import type { ProjectIconKey, TechItem } from "@/lib/projects-types";
+import type {
+  ProjectIconKey,
+  ProjectRecord,
+  ProjectStatus,
+  TechItem,
+} from "@/lib/projects-types";
+
+export type ProjectInput = Omit<
+  ProjectRecord,
+  "id" | "liveUrl" | "designUrl" | "status" | "published" | "sortOrder"
+> & {
+  liveUrl?: string;
+  designUrl?: string;
+  status: ProjectStatus;
+  published: boolean;
+  sortOrder: number;
+};
 
 export function payloadToProjectInput(data: ProjectPayload): ProjectInput {
   const techStack: TechItem[] = data.techStack.map((t) => {

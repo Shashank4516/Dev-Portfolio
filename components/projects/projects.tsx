@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import type { ProjectRecord } from "@/lib/projects-types";
 
-import { ProjectCard } from "./project-card";
+import { ProjectsGrid } from "./projects-grid";
 
 export type ProjectsProps = {
   projects: ProjectRecord[];
@@ -35,11 +35,7 @@ export function Projects({
           </FadeIn>
         ) : null}
 
-        <div className="columns-1 gap-6 md:columns-2 md:gap-7">
-          {items.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
+        <ProjectsGrid projects={items} />
 
         {viewMoreVisible ? (
           <div className="mt-12 flex justify-center sm:mt-16">

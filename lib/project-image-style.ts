@@ -39,6 +39,8 @@ export function projectImageStyle(
   };
 }
 
-export function projectImageClassName(): string {
-  return "object-cover";
+export function projectImageClassName(
+  img?: Pick<ProjectImage, "fit">
+): string {
+  return img?.fit === "contain" ? "object-contain" : "object-cover";
 }

@@ -22,7 +22,7 @@ export function CroppedProjectImage({
     <Image
       src={image.src}
       alt={image.alt}
-      className={[projectImageClassName(), className].filter(Boolean).join(" ")}
+      className={[projectImageClassName(image), className].filter(Boolean).join(" ")}
       style={{ ...projectImageStyle(image), ...style }}
       {...props}
     />
