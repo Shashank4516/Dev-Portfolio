@@ -21,7 +21,7 @@ export function ComponentCard({
   return (
     <FadeIn
       delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
+      className="h-full w-full"
     >
       <article className="project-card flex flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
         <header className="flex items-center justify-between gap-2.5 px-1 pt-2">
