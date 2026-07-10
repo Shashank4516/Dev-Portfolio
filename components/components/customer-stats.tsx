@@ -71,6 +71,10 @@ function RollingNumber({
 
   const parts = value.split("");
   const digitParts = useMemo(() => parts.filter((ch) => ch !== ","), [value]);
+  const digitIndexByPartIndex = useMemo(() => {
+    let idx = 0;
+    return parts.map((ch) => (ch === "," ? -1 : idx++));
+  }, [parts]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -136,9 +140,7 @@ function RollingNumber({
       io.disconnect();
       tl.kill();
     };
-  }, [value]);
-
-  let digitIdx = 0;
+  }, [value, digitParts]);
 
   return (
     <span
@@ -164,8 +166,7 @@ function RollingNumber({
             );
           }
 
-          const ci = digitIdx;
-          digitIdx += 1;
+          const ci = digitIndexByPartIndex[i]!;
 
           return (
             <span
