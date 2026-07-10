@@ -8,7 +8,7 @@ Projects are stored in **`data/projects.json`** — no database required. The pu
 2. For images, use either:
    - **External URL** — `"src": "https://..."`
    - **Local file** — put the file in `public/uploads/projects/` and use `"src": "/uploads/projects/your-image.webp"`
-   - **Hover ambient background** — `"backgroundImage": "/project-backgrounds/sunburst.png"` (revealed behind the preview frame on card hover; assets live in `public/project-backgrounds/`)
+   - **Hover ambient background** — `"backgroundImage": "/project-backgrounds/sunburst.webp"` (revealed behind the preview frame on card hover; assets live in `public/project-backgrounds/`)
 3. Restart the dev server or redeploy.
 
 Copy an existing project block in the JSON file and change the fields. Shape matches `ProjectRecord` in `lib/projects-types.ts`.

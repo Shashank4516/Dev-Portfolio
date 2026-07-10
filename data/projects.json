@@ -15,7 +15,7 @@
     "liveUrl": "https://www.luminaire.cloud/",
     "status": "live",
     "imageRatio": 1.58,
-    "backgroundImage": "/project-backgrounds/blueprint.png",
+    "backgroundImage": "/project-backgrounds/blueprint.webp",
     "hasPin": false,
     "images": [
       {
@@ -73,7 +73,7 @@
     "timeline": "In progress",
     "status": "building",
     "imageRatio": 1.74,
-    "backgroundImage": "/project-backgrounds/retro-rays.png",
+    "backgroundImage": "/project-backgrounds/retro-rays.webp",
     "hasPin": false,
     "images": [
       {
@@ -132,7 +132,7 @@
     "timeline": "In progress",
     "status": "building",
     "imageRatio": 1.75,
-    "backgroundImage": "/project-backgrounds/inquiro.png",
+    "backgroundImage": "/project-backgrounds/inquiro.webp",
     "hasPin": false,
     "images": [
       {
