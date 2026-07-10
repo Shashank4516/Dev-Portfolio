@@ -15,26 +15,35 @@ type Polaroid = {
 
 const PHOTOS: Polaroid[] = [
   {
-    id: "setup",
+    id: "spiderman",
     rotate: -8,
-    src: "/DSC05614.JPG",
-    alt: "Laptop and headphones on a desk during a hackathon build",
+    src: "/Spiderman.jpeg",
+    alt: "Spider-Man illustration against a comic book collage",
   },
   {
-    id: "merch",
+    id: "ironman",
     rotate: 6,
-    src: "/DSC05636.JPG",
-    alt: "Pegasus Lumine hackathon event t-shirt",
+    src: "/Ironman.jpeg",
+    alt: "Iron Man illustration with comic panel background",
   },
   {
-    id: "sih-2023",
+    id: "itachi",
     rotate: -4,
-    src: "/DSC05946.JPG",
-    alt: "Smart India Hackathon 2023 team on stage receiving a certificate",
+    src: "/Itachi.jpeg",
+    alt: "Itachi Uchiha portrait with red Sharingan accents",
   },
-  { id: "d", rotate: 7 },
-  { id: "e", rotate: -6 },
-  { id: "f", rotate: 5 },
+  {
+    id: "hamilton",
+    rotate: 7,
+    src: "/Sir%20Lewis%20Hamilton.jpeg",
+    alt: "Lewis Hamilton Formula 1 collage poster",
+  },
+  {
+    id: "drake",
+    rotate: -6,
+    src: "/Drake.jpeg",
+    alt: "Drake monochrome collage artwork",
+  },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
