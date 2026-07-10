@@ -30,8 +30,9 @@ export function SmoothScroll({
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isCoarsePointer) return;
 
     const lenis = new Lenis(LENIS_OPTIONS);
     const root = document.documentElement;

@@ -14,6 +14,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { runThemeTransition } from "@/lib/theme-transition";
+
 type NavItem = {
   label: string;
   shortLabel?: string;
@@ -42,40 +44,13 @@ function NavThemeToggle(): ReactNode {
 
   const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>): void => {
     const next = isDark ? "light" : "dark";
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const supportsViewTransitions =
-      typeof document !== "undefined" &&
-      typeof document.startViewTransition === "function";
-
-    if (!supportsViewTransitions || prefersReducedMotion) {
-      setTheme(next);
-      return;
-    }
-
     const rect = event.currentTarget.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const radius = Math.hypot(
-      Math.max(cx, window.innerWidth - cx),
-      Math.max(cy, window.innerHeight - cy)
-    );
 
-    const root = document.documentElement;
-    root.style.setProperty("--theme-cx", `${cx}px`);
-    root.style.setProperty("--theme-cy", `${cy}px`);
-    root.style.setProperty("--theme-r", `${radius}px`);
-    root.dataset.themeAnim = "1";
-
-    const transition = document.startViewTransition(() => {
-      setTheme(next);
-    });
-
-    transition.finished.finally(() => {
-      delete root.dataset.themeAnim;
+    runThemeTransition({
+      next,
+      setTheme,
+      originX: rect.left + rect.width / 2,
+      originY: rect.top + rect.height / 2,
     });
   };
 
@@ -91,7 +66,7 @@ function NavThemeToggle(): ReactNode {
           : "Toggle theme"
       }
       aria-pressed={mounted ? isDark : undefined}
-      className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors"
+      className="focus-ring relative inline-flex h-8 w-8 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors"
     >
       <span aria-hidden="true" className="relative h-4 w-4">
         <Sun
@@ -157,7 +132,7 @@ export function Nav(): ReactNode {
   return (
     <nav
       aria-label="Primary"
-      className="fixed left-1/2 top-6 z-50 -translate-x-1/2 max-w-[calc(100vw-2rem)]"
+      className="fixed left-1/2 top-6 z-50 -translate-x-1/2 max-w-[calc(100vw-2rem)] [view-transition-name:none]"
     >
       <div className="flex items-center gap-1 rounded-full bg-background p-1.5 shadow-sm border border-foreground/8 overflow-hidden">
         <ul ref={listRef} className="relative flex items-center gap-1">
