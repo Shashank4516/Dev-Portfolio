@@ -11,17 +11,17 @@
     "meta": "Full Stack Developer & Designer, 2025",
     "role": "Full Stack Developer & Designer",
     "year": "2025",
-    "timeline": "Ongoing",
+    "timeline": "In progress",
     "liveUrl": "https://www.luminaire.cloud/",
-    "status": "live",
+    "status": "building",
     "imageRatio": 1.58,
     "backgroundImage": "/project-backgrounds/blueprint.webp",
     "hasPin": false,
     "images": [
       {
-        "src": "/Luminiare2.png",
+        "src": "/Luminiare2.5.png",
         "alt": "Luminaire landing page — AI image generation with hero copy and generated image gallery",
-        "fit": "fill"
+        "fit": "cover"
       }
     ],
     "techStack": [
