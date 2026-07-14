@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import {
   useCallback,
+  useEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -16,6 +17,8 @@ import { useReducedMotion } from "@/lib/motion";
 
 const SWIPE_THRESHOLD_PX = 48;
 const SWIPE_RATIO = 0.18;
+/** Start warming hover backgrounds before the card enters the viewport */
+const HOVER_PREFETCH_ROOT_MARGIN = "400px 0px";
 
 const previewMotion = {
   ambient: {
@@ -71,10 +74,65 @@ export function ProjectCardGallery({
     backgroundImage ?? pickHoverBackground(images);
 
   const loadHoverImage = useCallback(() => {
-    if (hoverBackgroundSrc) {
-      setShouldLoadHoverImage(true);
-    }
+    if (!hoverBackgroundSrc) return;
+    setShouldLoadHoverImage(true);
   }, [hoverBackgroundSrc]);
+
+  // Prefetch ambient hover art early so first hover isn't waiting on a cold fetch.
+  // Priority cards warm on idle after mount; others when near the viewport.
+  useEffect(() => {
+    if (!hoverBackgroundSrc || shouldLoadHoverImage) return;
+
+    let cancelled = false;
+
+    const warm = (): void => {
+      if (cancelled) return;
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = hoverBackgroundSrc;
+      setShouldLoadHoverImage(true);
+    };
+
+    if (priority) {
+      type IdleWindow = Window & {
+        requestIdleCallback?: (
+          callback: IdleRequestCallback,
+          options?: IdleRequestOptions
+        ) => number;
+        cancelIdleCallback?: (handle: number) => void;
+      };
+      const win = window as IdleWindow;
+      if (typeof win.requestIdleCallback === "function") {
+        const idleId = win.requestIdleCallback(warm, { timeout: 1200 });
+        return () => {
+          cancelled = true;
+          win.cancelIdleCallback?.(idleId);
+        };
+      }
+      const timeoutId = window.setTimeout(warm, 200);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timeoutId);
+      };
+    }
+
+    const el = viewportRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        warm();
+        io.disconnect();
+      },
+      { rootMargin: HOVER_PREFETCH_ROOT_MARGIN }
+    );
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+  }, [hoverBackgroundSrc, priority, shouldLoadHoverImage]);
 
   const go = useCallback(
     (delta: number) => {
