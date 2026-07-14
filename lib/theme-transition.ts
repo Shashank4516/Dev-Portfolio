@@ -13,6 +13,27 @@ function cleanupThemeAnim(root: HTMLElement): void {
   delete root.dataset.themeAnim;
 }
 
+function getRevealRadius(originX: number, originY: number): number {
+  const viewportWidth = Math.max(
+    window.innerWidth,
+    document.documentElement.clientWidth
+  );
+  const viewportHeight = Math.max(
+    window.innerHeight,
+    document.documentElement.clientHeight
+  );
+  const distanceToFarthestCorner = Math.hypot(
+    Math.max(originX, viewportWidth - originX),
+    Math.max(originY, viewportHeight - originY)
+  );
+  const overscan = Math.max(
+    64,
+    Math.ceil(Math.max(viewportWidth, viewportHeight) * 0.08)
+  );
+
+  return Math.ceil(distanceToFarthestCorner + overscan);
+}
+
 export function runThemeTransition({
   next,
   setTheme,
@@ -32,19 +53,20 @@ export function runThemeTransition({
   }
 
   const root = document.documentElement;
-  const endRadius = Math.hypot(
-    Math.max(originX, window.innerWidth - originX),
-    Math.max(originY, window.innerHeight - originY)
-  );
+  const endRadius = getRevealRadius(originX, originY);
   const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-  const duration = isCoarsePointer ? 450 : 700;
+  const duration = isCoarsePointer ? 420 : 560;
 
   root.dataset.themeAnim = "1";
 
   let cleaned = false;
+  let cleanupTimer: number | undefined;
   const cleanup = (): void => {
     if (cleaned) return;
     cleaned = true;
+    if (cleanupTimer) {
+      window.clearTimeout(cleanupTimer);
+    }
     cleanupThemeAnim(root);
   };
 
@@ -55,23 +77,34 @@ export function runThemeTransition({
   });
 
   transition.finished.finally(cleanup);
-  window.setTimeout(cleanup, duration + 120);
+  cleanupTimer = window.setTimeout(cleanup, duration + 180);
 
   void transition.ready
     .then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${originX}px ${originY}px)`,
-            `circle(${endRadius}px at ${originX}px ${originY}px)`,
-          ],
-        },
+      const reveal = root.animate(
+        [
+          {
+            clipPath: `circle(0px at ${originX}px ${originY}px)`,
+            offset: 0,
+          },
+          {
+            clipPath: `circle(${endRadius}px at ${originX}px ${originY}px)`,
+            offset: 0.92,
+          },
+          {
+            clipPath: `circle(${endRadius}px at ${originX}px ${originY}px)`,
+            offset: 1,
+          },
+        ],
         {
           duration,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+          fill: "both",
           pseudoElement: "::view-transition-new(root)",
         }
       );
+
+      reveal.finished.finally(cleanup);
     })
     .catch(cleanup);
 }
