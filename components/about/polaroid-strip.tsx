@@ -33,16 +33,16 @@ const PHOTOS: Polaroid[] = [
     alt: "Itachi Uchiha portrait with red Sharingan accents",
   },
   {
-    id: "hamilton",
+    id: "demon-slayer",
     rotate: 7,
-    src: "/Sir%20Lewis%20Hamilton.jpeg",
-    alt: "Lewis Hamilton Formula 1 collage poster",
+    src: "/demon-slayer.jpeg",
+    alt: "Demon Slayer collage artwork",
   },
   {
-    id: "drake",
+    id: "hunter-x-hunter",
     rotate: -6,
-    src: "/Drake.jpeg",
-    alt: "Drake monochrome collage artwork",
+    src: "/hunter-x-hunter.jpeg",
+    alt: "Hunter x Hunter collage artwork",
   },
 ];
 
