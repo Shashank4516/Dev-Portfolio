@@ -67,7 +67,19 @@ void main(){
   }
 
   float t=clamp(length(r)*0.5,0.0,1.0);
-  vec3 col=mix(uColorLow,uColorHigh,t)*uB;
+  float colorMix=smoothstep(0.05,0.78,t);
+  vec3 col=mix(uColorLow,uColorHigh,colorMix);
+  // Soft periwinkle accent in the midtones.
+  vec3 blue=vec3(0.48,0.58,0.86);
+  col=mix(col,blue,smoothstep(0.12,0.42,t)*(1.0-smoothstep(0.42,0.72,t))*0.28);
+  // Soft champagne-gold kiss on the brighter ridges (not orange, not pure yellow).
+  vec3 champagne=vec3(0.96,0.90,0.78);
+  col=mix(col,champagne,smoothstep(0.55,0.88,t)*0.22);
+  // Soft rose-cream peaks keep highlights warm.
+  vec3 highlight=vec3(0.98,0.92,0.90);
+  col=mix(col,highlight,smoothstep(0.72,0.98,t)*0.45);
+  col*=uB;
+  col=clamp(col,0.0,1.0);
 
   vec2 ndc=vec2(frag.x,1.0-frag.y);
   float aspect=uR.x/uR.y;
@@ -84,8 +96,8 @@ const D = {
   iterations: 14,
   scale: 6,
   brightness: 1,
-  colorLowA: [0.18, 0.2, 0.3] as [number, number, number],
-  colorHighA: [0.55, 0.38, 0.32] as [number, number, number],
+  colorLowA: [0.36, 0.34, 0.62] as [number, number, number],
+  colorHighA: [0.90, 0.68, 0.62] as [number, number, number],
   fadeRx: 1.4,
   fadeRy: 0.6,
   fadeCx: 0.5,

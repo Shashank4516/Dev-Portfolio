@@ -9,7 +9,7 @@ export const siteConfig = {
   email: "shashankmalik23156@gmail.com",
   jobTitle: "Design Engineer & Frontend Engineer",
   social: {
-    github: "https://github.com/shashankk",
+    github: "https://github.com/Shashank4516",
     linkedin: "",
     x: "",
   },
