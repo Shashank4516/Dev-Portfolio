@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,11 +20,21 @@ const LENIS_OPTIONS = {
   allowNestedScroll: true,
 };
 
+function scrollWindowToTop(): void {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
 export function SmoothScroll({
   children,
 }: {
   children: ReactNode;
 }): ReactNode {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const isFirstPath = useRef(true);
+
   useEffect(() => {
     if (!features.smoothScroll) return;
 
@@ -35,6 +46,7 @@ export function SmoothScroll({
     if (prefersReducedMotion || isCoarsePointer) return;
 
     const lenis = new Lenis(LENIS_OPTIONS);
+    lenisRef.current = lenis;
     const root = document.documentElement;
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -95,10 +107,27 @@ export function SmoothScroll({
       cancelAnimationFrame(rafId);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       lenis.destroy();
+      lenisRef.current = null;
       ScrollTrigger.scrollerProxy(root, {});
       ScrollTrigger.clearScrollMemory();
     };
   }, []);
+
+  useEffect(() => {
+    if (isFirstPath.current) {
+      isFirstPath.current = false;
+      return;
+    }
+
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      scrollWindowToTop();
+    }
+
+    ScrollTrigger.refresh();
+  }, [pathname]);
 
   return <>{children}</>;
 }
