@@ -1,5 +1,5 @@
 /** PNG/SVG assets that need inversion on dark backgrounds */
-const TECH_INVERT_IN_DARK = new Set(["shadcn/ui"]);
+const TECH_INVERT_IN_DARK = new Set(["shadcn/ui", "Next.js"]);
 
 export function getTechLogoImageClass(name: string): string {
   if (TECH_INVERT_IN_DARK.has(name)) {
