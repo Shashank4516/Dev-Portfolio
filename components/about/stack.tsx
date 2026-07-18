@@ -17,7 +17,7 @@ const CHIPS: Chip[] = [
     slug: "figma",
     bg: "#1f1f1f",
     fg: "#ffffff",
-    iconUrl: "https://cdn.simpleicons.org/figma",
+    iconUrl: "/figma.svg",
   },
   {
     label: "React",

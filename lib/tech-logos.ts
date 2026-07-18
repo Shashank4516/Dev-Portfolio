@@ -41,7 +41,14 @@ const TECH_COLORS: Record<string, string> = {
   "Next.js": "000000",
 };
 
+/** Local assets in /public that take priority over the simpleicons CDN */
+const TECH_LOCAL_ASSETS: Record<string, string> = {
+  Figma: "/figma.svg",
+};
+
 export function getTechLogoUrl(name: string): string | null {
+  const local = TECH_LOCAL_ASSETS[name];
+  if (local) return local;
   const slug = TECH_SLUGS[name];
   if (!slug) return null;
   const color = TECH_COLORS[name];
