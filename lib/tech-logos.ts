@@ -44,6 +44,7 @@ const TECH_COLORS: Record<string, string> = {
 /** Local assets in /public that take priority over the simpleicons CDN */
 const TECH_LOCAL_ASSETS: Record<string, string> = {
   Figma: "/figma.svg",
+  PostgreSQL: "/250px-Postgresql_elephant.svg.webp",
 };
 
 export function getTechLogoUrl(name: string): string | null {
