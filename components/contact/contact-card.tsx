@@ -8,9 +8,6 @@ import { FadeIn } from "@/components/ui/motion-primitives";
 import { siteConfig } from "@/lib/metadata";
 import { ShaderFlow } from "../shaders/shader-flow";
 
-const CARD_FADE_MASK =
-  "radial-gradient(ellipse 90% 110% at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0.7) 70%, rgba(0,0,0,0.4) 90%, rgba(0,0,0,0.15) 100%)";
-
 const SOCIAL_LINKS = [
   { href: `mailto:${siteConfig.email}`, label: "Email", kind: "email" as const },
   ...(siteConfig.social.github
@@ -32,13 +29,21 @@ export function ContactCard(): ReactNode {
           <div className="relative w-full overflow-hidden rounded-[1.6rem]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-45 dark:opacity-25"
-              style={{
-                WebkitMaskImage: CARD_FADE_MASK,
-                maskImage: CARD_FADE_MASK,
-              }}
+              className="pointer-events-none absolute inset-0 opacity-80 dark:opacity-60"
             >
-              <ShaderFlow scale={3} brightness={3}/>
+              <ShaderFlow
+                className="absolute inset-0 h-full w-full"
+                brightness={1.5}
+                iterations={12}
+                flowSpeed={[0.03, 0.1]}
+                scale={3}
+                colorLowA={[0.36, 0.34, 0.62]}
+                colorHighA={[0.90, 0.68, 0.62]}
+                fadeRx={1.4}
+                fadeRy={0.65}
+                fadeCx={0.5}
+                fadeCy={0}
+              />
             </div>
 
             <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-7 md:grid-cols-[1.2fr_1fr] md:items-stretch md:gap-6 md:p-6">
