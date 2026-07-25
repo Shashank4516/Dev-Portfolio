@@ -71,7 +71,7 @@ export function ContactCard(): ReactNode {
                           ? { lucideIcon: Github }
                           : link.kind === "linkedin"
                             ? { imageSrc: "/linkedin.svg" }
-                            : { imageSrc: "/x.svg" })}
+                            : { imageSrc: "/icons/twitter.png" })}
                     />
                   ))}
                 </div>
@@ -123,7 +123,7 @@ function SocialIcon({
           width={14}
           height={14}
           aria-hidden="true"
-          className="max-h-[14px] max-w-[14px] object-contain dark:invert"
+          className="max-h-[14px] max-w-[14px] object-contain brightness-0 dark:invert"
         />
       ) : null}
     </Link>

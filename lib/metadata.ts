@@ -10,8 +10,8 @@ export const siteConfig = {
   jobTitle: "Design Engineer & Frontend Engineer",
   social: {
     github: "https://github.com/Shashank4516",
-    linkedin: "",
-    x: "",
+    linkedin: "https://www.linkedin.com/in/shashank-a16477232/",
+    x: "https://x.com/shxdesignz",
   },
   ogImage: "/og-image.png",
   authors: [
