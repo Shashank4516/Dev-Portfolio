@@ -123,21 +123,22 @@
     "icon": "line-chart",
     "iconLabel": "ACCUNEX",
     "title": "Accunex",
-    "tagline": "A professional landing page for an accounting firm — tax, GST, and compliance made clear.",
-    "description": "Accunex is a landing page for a firm handling tax audits, GST registration, and day-to-day accounting — designed to feel trustworthy, readable, and easy to navigate.",
-    "summary": "Accunex is a client landing page I designed and built for an accounting and tax services company. The site covers core offerings—tax audits, GST registration, and account handling—with a layout that prioritizes clarity and credibility over flash. I designed the experience in Figma, then implemented it in React with custom CSS and GSAP for scroll-driven motion that guides users through services, stats, and consultation CTAs without overwhelming a compliance-focused audience.",
+    "tagline": "A production marketing site for a tax & accounting firm — clear services, trust signals, and a real contact funnel.",
+    "description": "Accunex is the live website for ACCUNEX Tax Advisory LLP — multi-page marketing for tax, GST, MCA, and accounting, with SEO, motion, and an Express contact API that emails the firm and the client.",
+    "summary": "Accunex is a production marketing website I designed and built for ACCUNEX, a Sagara-based tax and accounting firm. The brief was credibility first: business owners need to understand services, trust the firm, and book a consultation without wading through dense compliance copy. I designed the system in Figma, then shipped a React + Vite multi-page site—Home, About, Services, Industries, and Contact—backed by structured content for service and industry detail routes. Motion uses GSAP and Lenis with reduced-motion and touch fallbacks; the contact flow hits an Express API that sends branded emails through Resend. The site is live at accunex.in.",
     "meta": "Frontend Developer & Designer, 2025",
     "role": "Frontend Developer & Designer",
     "year": "2025",
-    "timeline": "In progress",
-    "status": "building",
+    "timeline": "Shipped",
+    "liveUrl": "https://www.accunex.in/",
+    "status": "live",
     "imageRatio": 1.75,
     "backgroundImage": "/project-backgrounds/inquiro.webp",
     "hasPin": false,
     "images": [
       {
         "src": "/Agency.png",
-        "alt": "Accunex accounting landing page — hero with compliance stats, consultation CTA, and service highlights",
+        "alt": "Accunex accounting marketing site — hero with compliance stats, consultation CTA, and service highlights",
         "fit": "cover",
         "focalX": 50,
         "focalY": 40
@@ -145,32 +146,43 @@
     ],
     "techStack": [
       { "name": "React" },
+      { "name": "Vite" },
       { "name": "GSAP" },
-      { "name": "Tailwind CSS" },
+      { "name": "Express" },
+      { "name": "Resend" },
       { "name": "Figma" }
     ],
     "highlights": [
-      "Clear service positioning for tax audit, GST registration, and account handling",
-      "Trust-first visual hierarchy with stats, social proof, and consultation CTAs",
-      "GSAP scroll animations that reinforce credibility without distracting from content",
-      "Responsive layout built for business owners scanning on mobile and desktop"
+      "Multi-page marketing site with nested service and industry detail routes",
+      "Trust-led IA — stats, plain-language positioning, and consultation CTAs",
+      "GSAP scroll motion with reduced-motion and touch-friendly fallbacks",
+      "Express contact API on Render with Resend — confirmation to the client, lead to the firm",
+      "Content-driven services catalog and per-page SEO for local discovery"
     ],
     "caseStudies": [
       {
-        "id": "trust",
-        "title": "Making compliance services feel approachable",
-        "summary": "Accounting firms need to signal expertise immediately. Accunex leads with compliance stats, client proof, and plain-language positioning.",
-        "challenge": "Tax and audit services are complex and easy to present as dense, intimidating blocks of text—especially for small business owners comparing firms online.",
-        "approach": "I structured the hero around a single promise—accounting that drives growth—supported by compliance rate, client count, and years in practice. Secondary actions stay visible but subordinate to the primary consultation CTA.",
-        "outcome": "A homepage that reads as professional and trustworthy within seconds, with a clear path to contact."
+        "id": "trust-ia",
+        "title": "Structuring a compliance brand for the web",
+        "summary": "Tax and GST services are easy to bury in jargon. Accunex leads with one clear promise, proof metrics, and a path to consultation.",
+        "challenge": "Small business owners comparing firms online need expertise they can trust—but dense audit and compliance copy scares them off before they enquire.",
+        "approach": "I mapped the site around decisions, not departments: a hero promise (“Accounting That Drives Business Growth”), compliance stats and client proof above the fold, then services and industries as scannable catalogs with dedicated detail pages. Content lives in structured data so offerings stay consistent across Home, Services, and SEO metadata.",
+        "outcome": "A homepage and IA that read as professional within seconds, with every major route ending in a clear consultation or contact action."
       },
       {
-        "id": "motion",
-        "title": "Subtle GSAP motion for a conservative audience",
-        "summary": "Motion on a finance site must feel polished, not playful. Animations reveal content in sequence rather than decorating the page.",
-        "challenge": "Creative agency-style animation would undermine trust for a tax and compliance brand.",
-        "approach": "I used GSAP for staggered stat reveals, hero entrance timing, and scroll-linked section transitions—keeping transforms lightweight and respecting reduced-motion preferences.",
-        "outcome": "A site that feels modern and alive while staying appropriate for accounting and tax services."
+        "id": "motion-system",
+        "title": "Motion that fits a finance audience",
+        "summary": "Finance sites need polish, not spectacle. Accunex uses GSAP and Lenis to guide attention—never to decorate.",
+        "challenge": "Agency-style animation would undermine trust for a tax brand, while a static page would feel outdated next to modern competitors.",
+        "approach": "Scroll-linked reveals, staggered stats (including slot-machine counters), and hero text blur-ins are scoped through a shared Meridian animation hook. Lenis smooth scrolling runs only when appropriate; touch devices and prefers-reduced-motion fall back to native scroll so the experience stays accessible.",
+        "outcome": "A site that feels modern and intentional while staying appropriate for accounting and compliance—and usable on real phones."
+      },
+      {
+        "id": "contact-funnel",
+        "title": "From enquiry form to inbox",
+        "summary": "A marketing site only converts if leads reach the firm. Accunex ships a real contact backend, not a mailto placeholder.",
+        "challenge": "Static forms that open the user’s mail client lose leads and give the firm no confirmation trail.",
+        "approach": "I built an Express contact API that validates submissions, emails the firm, and sends a branded Resend confirmation to the client. The frontend posts to a configurable API URL so local Vite proxy and production (Render) share one flow.",
+        "outcome": "Enquiries land in the firm’s inbox with a professional confirmation for the visitor—closing the loop from brochure site to working lead funnel."
       }
     ],
     "published": true,

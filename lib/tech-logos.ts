@@ -1,5 +1,5 @@
 /** PNG/SVG assets that need inversion on dark backgrounds */
-const TECH_INVERT_IN_DARK = new Set(["shadcn/ui", "Next.js"]);
+const TECH_INVERT_IN_DARK = new Set(["shadcn/ui", "Next.js", "Render"]);
 
 export function getTechLogoImageClass(name: string): string {
   if (TECH_INVERT_IN_DARK.has(name)) {
@@ -34,17 +34,22 @@ const TECH_SLUGS: Record<string, string> = {
   "React Native": "react",
   "Whisper API": "openai",
   Motion: "framer",
+  Express: "express",
+  Render: "render",
 };
 
 /** Force explicit icon colors (hex without #) */
 const TECH_COLORS: Record<string, string> = {
   "Next.js": "000000",
+  Resend: "ffffff",
 };
 
 /** Local assets in /public that take priority over the simpleicons CDN */
 const TECH_LOCAL_ASSETS: Record<string, string> = {
   Figma: "/figma.svg",
   PostgreSQL: "/250px-Postgresql_elephant.svg.webp",
+  Render: "/render.png",
+  Express: "/express.png",
 };
 
 export function getTechLogoUrl(name: string): string | null {
