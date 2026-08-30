@@ -42,6 +42,6 @@ next-env.d.ts
 
 /generated/prisma
 
-# Admin uploads (keep folder via .gitkeep)
+# Local project uploads (keep folder via .gitkeep)
 /public/uploads/projects/*
 !/public/uploads/projects/.gitkeep

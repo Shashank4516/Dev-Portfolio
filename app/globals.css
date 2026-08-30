@@ -27,7 +27,11 @@
 
 /* Matches summary card: bg-foreground/1.5 dark:bg-foreground/3 */
 .tech-loop-panel {
-  --tech-loop-fade: color-mix(in srgb, var(--foreground) 1.5%, var(--background));
+  --tech-loop-fade: color-mix(
+    in srgb,
+    var(--foreground) 1.5%,
+    var(--background)
+  );
 }
 
 .dark .tech-loop-panel {
@@ -213,10 +217,6 @@ html[data-theme-anim="1"]::view-transition-new(root) {
   will-change: transform;
 }
 
-.component-card__preview {
-  isolation: isolate;
-}
-
 .text-invert-scroll {
   touch-action: pan-y;
   overscroll-behavior: contain;
@@ -290,37 +290,6 @@ html[data-theme-anim="1"]::view-transition-new(root) {
     -webkit-background-clip: unset;
     background-clip: unset;
   }
-}
-
-.component-card__preview > * {
-  width: 100%;
-}
-
-/* Install guide syntax highlighting (Shiki inline colors) */
-.install-code,
-.install-code-theme {
-  color: unset;
-}
-
-.install-code .install-code-pre,
-.install-code-theme .install-code-pre {
-  margin: 0;
-  padding: 0;
-  background: transparent !important;
-  overflow: visible;
-}
-
-.install-code .install-code-inner,
-.install-code-theme .install-code-inner {
-  display: block;
-  font-family: var(--font-mono);
-  background: transparent !important;
-}
-
-.install-code .line,
-.install-code-theme .line {
-  display: block;
-  min-height: 1.55em;
 }
 
 @font-face {

@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Shashank",
   title: "Shashank — Design Engineer & Frontend Engineer",
   description:
-    "Independent design engineer building calm, considered interfaces with React, Next.js, GSAP, and WebGL. Projects, case studies, and open UI components.",
+    "Independent design engineer building calm, considered interfaces with React, Next.js, GSAP, and WebGL. Projects and case studies.",
   url: "https://shashankk.dev",
   email: "shashankmalik23156@gmail.com",
   jobTitle: "Design Engineer & Frontend Engineer",
@@ -29,7 +29,6 @@ export const siteConfig = {
     "Next.js",
     "GSAP",
     "WebGL",
-    "UI components",
     "TypeScript",
     "Tailwind CSS",
   ],

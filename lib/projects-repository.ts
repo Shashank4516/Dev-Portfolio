@@ -12,9 +12,7 @@ function withDefaults(project: ProjectRecord): ProjectRecord {
 }
 
 function sortProjects(projects: ProjectRecord[]): ProjectRecord[] {
-  return [...projects].sort(
-    (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
-  );
+  return [...projects].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 }
 
 export async function listProjects(options?: {
@@ -41,25 +39,7 @@ export async function getProjectBySlug(
   return withDefaults(project);
 }
 
-export async function getProjectByIdForAdmin(
-  id: string
-): Promise<ProjectRecord | undefined> {
-  const project = PROJECTS.find((entry) => entry.id === id);
-  return project ? withDefaults(project) : undefined;
-}
-
-/** @deprecated Use getProjectByIdForAdmin — kept for existing admin routes. */
-export async function getProjectBySlugForAdmin(
-  id: string
-): Promise<ProjectRecord | undefined> {
-  return getProjectByIdForAdmin(id);
-}
-
 export async function getAllProjectSlugs(): Promise<string[]> {
   const projects = await listProjects({ publishedOnly: true });
   return projects.map((project) => project.slug);
-}
-
-export async function listProjectsForAdmin(): Promise<ProjectRecord[]> {
-  return sortProjects(PROJECTS.map(withDefaults));
 }

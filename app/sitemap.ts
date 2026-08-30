@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { promises as fs } from "fs";
 import path from "path";
 
-import { COMPONENTS } from "@/lib/components-data";
 import { siteConfig } from "@/lib/metadata";
 import { listProjects } from "@/lib/projects-repository";
 
@@ -34,13 +33,11 @@ function yearToDate(year: string): Date | null {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 
-  const [projectsMtime, componentsMtime, aboutMtime, homeMtime] =
-    await Promise.all([
-      fileModifiedAt("data/projects.json"),
-      fileModifiedAt("lib/components-data.ts"),
-      fileModifiedAt("app/about/page.tsx"),
-      fileModifiedAt("app/page.tsx"),
-    ]);
+  const [projectsMtime, aboutMtime, homeMtime] = await Promise.all([
+    fileModifiedAt("data/projects.json"),
+    fileModifiedAt("app/about/page.tsx"),
+    fileModifiedAt("app/page.tsx"),
+  ]);
 
   const projects = await listProjects({ publishedOnly: true });
 
@@ -57,12 +54,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: projectsMtime,
       changeFrequency: "weekly",
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/components`,
-      lastModified: componentsMtime,
-      changeFrequency: "weekly",
-      priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
@@ -86,15 +77,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const componentRoutes: MetadataRoute.Sitemap = COMPONENTS.map(
-    (component) => ({
-      url: `${baseUrl}/components/${component.slug}`,
-      lastModified: componentsMtime,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-      images: [absoluteUrl(component.previewImage)],
-    })
-  );
-
-  return [...staticRoutes, ...projectRoutes, ...componentRoutes];
+  return [...staticRoutes, ...projectRoutes];
 }
