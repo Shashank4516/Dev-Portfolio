@@ -1,6 +1,5 @@
-# Shashank Portfolio
+# Dev-Portfolio
 
-![Portfolio preview](./public/portfolio.png)
 
 A personal portfolio built with Next.js, TypeScript, Tailwind CSS, GSAP, Motion, WebGL, and Lenis. It includes Home, Projects, About, and Contact sections.
 
